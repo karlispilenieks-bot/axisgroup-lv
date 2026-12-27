@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIS GROUP — Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161616;--bg2:#1f1f1f;--card:#232323;--line:#333;--ink:#f2efe9;--mut:#9a958c;--acc:#f5a623;--acc2:#ffce7a;--ok:#5fd08a;--mono:'JetBrains Mono',monospace;--sans:'Geist',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 80% -10%,rgba(245,166,35,.10),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(245,166,35,.06),transparent 60%);pointer-events:none;z-index:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-weight:700;letter-spacing:.18em;font-size:15px}
+.brand b{color:var(--acc)}
+.langs{display:flex;gap:6px}
+.langs button{background:none;border:1px solid var(--line);color:var(--mut);font-family:var(--mono);font-size:11px;padding:5px 9px;border-radius:6px;cursor:pointer;transition:.2s}
+.langs button.on{border-color:var(--acc);color:var(--acc)}
+.demo{margin:18px 0 0;padding:10px 14px;border:1px dashed var(--acc);border-radius:8px;color:var(--acc2);font-family:var(--mono);font-size:12px;background:rgba(245,166,35,.06)}
+h1{font-size:clamp(28px,4vw,42px);font-weight:700;letter-spacing:-.02em;margin:34px 0 6px}
+.sub{color:var(--mut);font-size:15px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.step{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--acc);text-transform:uppercase;margin:0 0 12px}
+.tiers{display:grid;gap:12px}
+.tier{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:18px 20px;cursor:pointer;transition:.22s;position:relative;overflow:hidden}
+.tier:hover{border-color:#4a4a4a;transform:translateY(-2px)}
+.tier.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 12px 40px rgba(245,166,35,.12)}
+.tier.sel::after{content:"✓";position:absolute;top:14px;right:16px;color:var(--acc);font-weight:700}
+.tier .tn{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.tier .tp{font-size:30px;font-weight:700;color:var(--acc);margin:2px 0}
+.tier .tp span{font-size:13px;color:var(--mut);font-weight:400}
+.tier .td{font-size:13px;color:var(--mut);margin-bottom:8px}
+.tier ul{list-style:none;font-size:13px;color:var(--ink)}
+.tier li{padding:2px 0 2px 18px;position:relative}
+.tier li::before{content:"›";position:absolute;left:2px;color:var(--acc)}
+.panel{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:22px;margin-bottom:18px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px;font-family:var(--mono)}
+input[type=text],input[type=email]{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);padding:11px 13px;border-radius:8px;font-family:var(--sans);font-size:14px;transition:.2s}
+input:focus{outline:none;border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:12.5px;color:var(--mut)}
+.check input{margin-top:3px;accent-color:var(--acc)}
+.pays{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:520px){.pays{grid-template-columns:1fr}}
+.pay{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px 12px;cursor:pointer;text-align:center;transition:.2s}
+.pay:hover{border-color:#4a4a4a}
+.pay.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.pay .pm{height:22px;display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:7px}
+.pay .pm img{height:20px}
+.pay .pl{font-size:12.5px;font-weight:600}
+.pay .ps{font-size:10.5px;color:var(--mut);font-family:var(--mono)}
+.apbtn{background:#000;color:#fff;border-radius:6px;padding:3px 10px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.summary{border:1px solid var(--acc);background:linear-gradient(180deg,rgba(245,166,35,.08),rgba(245,166,35,.02));border-radius:12px;padding:22px;position:sticky;top:20px}
+.summary h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase;margin-bottom:14px}
+.sline{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--mut)}
+.sline b{color:var(--ink)}
+.stotal{display:flex;justify-content:space-between;font-size:22px;font-weight:700;border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+.stotal span:last-child{color:var(--acc)}
+.vatnote{font-size:11px;color:var(--mut);margin-top:8px}
+.cta{width:100%;margin-top:18px;background:var(--acc);color:#161616;border:none;padding:15px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;font-family:var(--sans);transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.cta:hover{background:var(--acc2);transform:translateY(-1px)}
+.cta:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.secure{font-size:11px;color:var(--mut);text-align:center;margin-top:12px;font-family:var(--mono)}
+.err{color:#ff8a8a;font-size:13px;margin-top:10px;min-height:18px}
+.success{text-align:center;padding:60px 20px}
+.success .big{font-size:64px;color:var(--ok)}
+.success h2{font-size:30px;margin:14px 0 8px}
+.success p{color:var(--mut);max-width:460px;margin:0 auto 8px}
+.success .ref{font-family:var(--mono);color:var(--acc);font-size:13px;margin-top:14px}
+.back{display:inline-block;margin-top:24px;color:var(--acc);text-decoration:none;font-family:var(--mono);font-size:13px;border:1px solid var(--acc);padding:10px 18px;border-radius:8px}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var(--mut);font-size:11.5px;font-family:var(--mono);text-align:center}
+.trustlist{list-style:none;font-size:13px}.trustlist li{padding:6px 0;color:var(--ink);border-bottom:1px solid var(--line)}.trustlist li:last-child{border:none}
+.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">AXIS<b>·</b>GROUP</div>
+  <div class="langs">
+    <button data-l="lv" class="on">LV</button><button data-l="en">EN</button><button data-l="ru">RU</button>
+  </div>
+</header>
+<div class="demo" id="demo"></div>
+
+<div id="flow">
+<h1 data-i="title">Noformē abonementu</h1>
+<p class="sub" data-i="sub">Izvēlies līmeni, ievadi datus un maksā ērti — Apple Pay, kartes vai bankas.</p>
+<div class="grid">
+  <div>
+    <p class="step" data-i="s1">01 — Līmenis</p>
+    <div class="tiers" id="tiers"></div>
+
+    <div class="panel" style="margin-top:22px">
+      <p class="step" data-i="s2">02 — Tavi dati</p>
+      <div class="row2">
+        <div><label data-i="fname">Vārds / uzņēmums *</label><input type="text" id="f_name" autocomplete="name"></div>
+        <div><label data-i="femail">E-pasts *</label><input type="email" id="f_email" autocomplete="email"></div>
+      </div>
+      <div class="row2">
+        <div><label data-i="freg">Reģ. nr. / personas kods</label><input type="text" id="f_reg"></div>
+        <div><label data-i="fvat">PVN nr. (ja ir)</label><input type="text" id="f_vat"></div>
+      </div>
+      <label data-i="faddr">Adrese</label><input type="text" id="f_addr" autocomplete="street-address">
+      <div class="check"><input type="checkbox" id="f_consumer"><span data-i="fcons">Esmu fiziska persona (patērētājs) — piemēro 14 dienu atteikuma tiesības.</span></div>
+    </div>
+
+    <div class="panel">
+      <p class="step" data-i="s3">03 — Maksājuma veids</p>
+      <div class="pays" id="pays">
+        <div class="pay sel" data-p="apple"><div class="pm"><span class="apbtn"> Pay</span></div><div class="pl">Apple Pay</div><div class="ps">iPhone / Safari</div></div>
+        <div class="pay" data-p="card"><div class="pm"><img src="assets/pay/visa.svg" alt="Visa"><img src="assets/pay/mastercard.svg" alt="MC"></div><div class="pl" data-i="card">Karte</div><div class="ps">Visa · Mastercard</div></div>
+        <div class="pay" data-p="bank"><div class="pm"><img src="assets/pay/sepa.svg" alt="SEPA"></div><div class="pl" data-i="bank">Banka</div><div class="ps">Citadele·Swed·SEB·Luminor</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="summary">
+      <h3 data-i="sum">Kopsavilkums</h3>
+      <div class="sline"><span data-i="plan">Līmenis</span><b id="sum_tier">Pro</b></div>
+      <div class="sline"><span data-i="period">Periods</span><b data-i="monthly">ik mēnesi</b></div>
+      <div class="sline"><span data-i="method">Veids</span><b id="sum_method">Apple Pay</b></div>
+      <div class="stotal"><span data-i="total">Kopā</span><span id="sum_price">€149</span></div>
+      <div class="vatnote" data-i="vat">Cenas bez PVN. PVN pievieno, ja piemērojams. Atcel jebkurā laikā.</div>
+      <button class="cta" id="paybtn"><span data-i="pay">Maksāt</span> <span id="btn_price">€149</span> →</button>
+      <div class="err" id="err"></div>
+      <div class="secure" data-i="secure">🔒 Drošs maksājums caur Stripe / Paysera. Kartes dati netiek glabāti mūsu serverī.</div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <p class="step" data-i="trust">Kāpēc AXIS</p>
+      <ul class="trustlist">
+        <li data-i="t1">✓ AI-autonoma piegāde — saturs top katru mēnesi</li>
+        <li data-i="t2">✓ Atcel jebkurā laikā, bez soda</li>
+        <li data-i="t3">✓ 14 dienu atteikuma tiesības (fizpersonām)</li>
+        <li data-i="t4">✓ Rēķins ar SIA Verta Studio rekvizītiem</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="success" class="success hidden">
+  <div class="big">✓</div>
+  <h2 data-i="okt">Paldies! Abonements aktivizēts.</h2>
+  <p data-i="okd">Maksājums saņemts. Nosūtīsim apstiprinājumu un rēķinu uz tavu e-pastu. Pakalpojums sākas nekavējoties.</p>
+  <div class="ref" id="okref"></div>
+  <a class="back" href="index.html" data-i="back">← Uz sākumlapu</a>
+</div>
+
+<footer>SIA Verta Studio · reģ. nr. 40203794473 · IBAN LV91PARX0035369220002 (Citadele) · karlis@axisgroup.lv</footer>
+</div>
+
+<script>
+const API=(location.hostname==='axisgroup.lv'||location.hostname==='www.axisgroup.lv')?'https://api.axisgroup.lv':'http://127.0.0.1:8795';
+const TIERS={
+ starter:{price:49,lv:{n:'Starter',d:'Pamata saturs',f:['4 AI raksti mēnesī','8 sociālo ieraksti','SEO izpēte + meta','1 valoda · pārskats']},en:{n:'Starter',d:'Basic content',f:['4 AI articles / mo','8 social posts','SEO research + meta','1 language · report']},ru:{n:'Starter',d:'Базовый контент',f:['4 AI-статьи в мес.','8 постов в соцсетях','SEO-исследование + мета','1 язык · отчёт']}},
+ pro:{price:149,lv:{n:'Pro',d:'Saturs + video',f:['Viss no Starter','4 AI video (Shorts/Reels)','12 ieraksti + LV/EN/RU','Zīmola vizuāļi + konkurenti','Lapas uzturēšana + analītika']},en:{n:'Pro',d:'Content + video',f:['Everything in Starter','4 AI videos (Shorts/Reels)','12 posts + LV/EN/RU','Brand visuals + competitors','Site maintenance + analytics']},ru:{n:'Pro',d:'Контент + видео',f:['Всё из Starter','4 AI-видео (Shorts/Reels)','12 постов + LV/EN/RU','Визуалы бренда + конкуренты','Поддержка сайта + аналитика']}},
+ bizness:{price:349,lv:{n:'Bizness',d:'Pilna izaugsme',f:['Viss no Pro','8 AI video + 20 ieraksti','Email newsletter + kalendārs','Pilna SEO · daudzvalodu','Prioritāte + individuāli','Detalizēta analītika']},en:{n:'Business',d:'Full growth',f:['Everything in Pro','8 AI videos + 20 posts','Email newsletter + calendar','Full SEO · multilingual','Priority + custom','Detailed analytics']},ru:{n:'Бизнес',d:'Полный рост',f:['Всё из Pro','8 AI-видео + 20 постов','Email-рассылка + календарь','Полное SEO · мультиязык','Приоритет + индивидуально','Детальная аналитика']}}
+};
+const I={
+ lv:{title:'Noformē abonementu',sub:'Izvēlies līmeni, ievadi datus un maksā ērti — Apple Pay, kartes vai bankas.',s1:'01 — Līmenis',s2:'02 — Tavi dati',s3:'03 — Maksājuma veids',fname:'Vārds / uzņēmums *',femail:'E-pasts *',freg:'Reģ. nr. / personas kods',fvat:'PVN nr. (ja ir)',faddr:'Adrese',fcons:'Esmu fiziska persona (patērētājs) — piemēro 14 dienu atteikuma tiesības.',card:'Karte',bank:'Banka',sum:'Kopsavilkums',plan:'Līmenis',period:'Periods',monthly:'ik mēnesi',method:'Veids',total:'Kopā',vat:'Cenas bez PVN. PVN pievieno, ja piemērojams. Atcel jebkurā laikā.',pay:'Maksāt',secure:'🔒 Drošs maksājums caur Stripe / Paysera. Kartes dati netiek glabāti mūsu serverī.',okt:'Paldies! Abonements aktivizēts.',okd:'Maksājums saņemts. Nosūtīsim apstiprinājumu un rēķinu uz tavu e-pastu. Pakalpojums sākas nekavējoties.',back:'← Uz sākumlapu',demo:'DEMO režīms — reāla nauda netiek iekasēta. Maksājuma plūsma tiek testēta.',errname:'Ievadi vārdu un derīgu e-pastu.',mo:'/mēn',trust:'Kāpēc AXIS',t1:'✓ AI-autonoma piegāde — saturs top katru mēnesi',t2:'✓ Atcel jebkurā laikā, bez soda',t3:'✓ 14 dienu atteikuma tiesības (fizpersonām)',t4:'✓ Rēķins ar SIA Verta Studio rekvizītiem'},
+ en:{title:'Subscribe',sub:'Pick a tier, enter your details and pay easily — Apple Pay, cards or bank.',s1:'01 — Tier',s2:'02 — Your details',s3:'03 — Payment method',fname:'Name / company *',femail:'Email *',freg:'Reg. no. / personal ID',fvat:'VAT no. (if any)',faddr:'Address',fcons:'I am a natural person (consumer) — 14-day withdrawal right applies.',card:'Card',bank:'Bank',sum:'Summary',plan:'Tier',period:'Period',monthly:'monthly',method:'Method',total:'Total',vat:'Prices excl. VAT. VAT added if applicable. Cancel anytime.',pay:'Pay',secure:'🔒 Secure payment via Stripe / Paysera. Card data is not stored on our server.',okt:'Thank you! Subscription activated.',okd:'Payment received. We will email confirmation and an invoice. Service starts immediately.',back:'← Back to home',demo:'DEMO mode — no real money is charged. The payment flow is being tested.',errname:'Enter a name and valid email.',mo:'/mo',trust:'Why AXIS',t1:'✓ AI-autonomous delivery — content every month',t2:'✓ Cancel anytime, no penalty',t3:'✓ 14-day withdrawal right (consumers)',t4:'✓ Invoice with SIA Verta Studio details'},
+ ru:{title:'Оформить подписку',sub:'Выберите уровень, введите данные и оплатите удобно — Apple Pay, карты или банк.',s1:'01 — Уровень',s2:'02 — Ваши данные',s3:'03 — Способ оплаты',fname:'Имя / компания *',femail:'E-mail *',freg:'Рег. № / персональный код',fvat:'№ PVN (если есть)',faddr:'Адрес',fcons:'Я физическое лицо (потребитель) — право отказа 14 дней.',card:'Карта',bank:'Банк',sum:'Итог',plan:'Уровень',period:'Период',monthly:'ежемесячно',method:'Способ',total:'Итого',vat:'Цены без PVN. PVN добавляется, если применимо. Отмена в любое время.',pay:'Оплатить',secure:'🔒 Безопасная оплата через Stripe / Paysera. Данные карты не хранятся на нашем сервере.',okt:'Спасибо! Подписка активирована.',okd:'Оплата получена. Мы отправим подтверждение и счёт на e-mail. Услуга начинается сразу.',back:'← На главную',demo:'DEMO-режим — реальные деньги не списываются. Тестируется процесс оплаты.',errname:'Введите имя и корректный e-mail.',mo:'/мес',trust:'Почему AXIS',t1:'✓ AI-автономная поставка — контент каждый месяц',t2:'✓ Отмена в любое время, без штрафа',t3:'✓ Право отказа 14 дней (потребителям)',t4:'✓ Счёт с реквизитами SIA Verta Studio'}
+};
+let lang='lv',tier='pro',method='apple';
+const $=s=>document.querySelector(s);
+function money(n){return '€'+n}
+function renderTiers(){
+ $('#tiers').innerHTML=Object.entries(TIERS).map(([k,t])=>{const x=t[lang];return `<div class="tier ${k===tier?'sel':''}" data-t="${k}"><div class="tn">${x.n}</div><div class="tp">${money(t.price)}<span>${I[lang].mo}</span></div><div class="td">${x.d}</div><ul>${x.f.map(f=>`<li>${f}</li>`).join('')}</ul></div>`}).join('');
+ document.querySelectorAll('.tier').forEach(el=>el.onclick=()=>{tier=el.dataset.t;renderTiers();update()});
+}
+function update(){
+ const t=TIERS[tier];$('#sum_tier').textContent=t[lang].n;$('#sum_price').textContent=money(t.price);$('#btn_price').textContent=money(t.price);
+ $('#sum_method').textContent=method==='apple'?'Apple Pay':method==='card'?I[lang].card:I[lang].bank;
+}
+function applyLang(){
+ document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(I[lang][k])el.textContent=I[lang][k]});
+ $('#demo').textContent=I[lang].demo;document.documentElement.lang=lang;renderTiers();update();
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll('.langs button').forEach(x=>x.classList.toggle('on',x===b));applyLang()});
+document.querySelectorAll('.pay').forEach(p=>p.onclick=()=>{method=p.dataset.p;document.querySelectorAll('.pay').forEach(x=>x.classList.toggle('sel',x===p));update()});
+// preselect tier from query
+const q=new URLSearchParams(location.search);if(q.get('tier')&&TIERS[q.get('tier')])tier=q.get('tier');
+// paid success state
+if(q.get('paid')==='1'){$('#flow').classList.add('hidden');$('#demo').classList.add('hidden');$('#success').classList.remove('hidden');$('#success').classList.add('fade');$('#okref').textContent=(q.get('session_id')||'').replace(/^cs_/,'Ref: ');}
+$('#paybtn').onclick=async()=>{
+ const name=$('#f_name').value.trim(),email=$('#f_email').value.trim();
+ if(!name||!email||!email.includes('@')){$('#err').textContent=I[lang].errname;return}
+ $('#err').textContent='';const btn=$('#paybtn');btn.disabled=true;
+ const provider=method==='bank'?'paysera':'stripe';
+ try{
+  const r=await fetch(API+'/checkout/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,tier,provider,buyer_reg:$('#f_reg').value.trim()||null,buyer_vat_no:$('#f_vat').value.trim()||null,buyer_address:$('#f_addr').value.trim()||null,is_consumer:$('#f_consumer').checked})});
+  const d=await r.json();if(!r.ok)throw new Error(d.detail||'error');
+  if(d.dry_run){ // demo: settle locally then show success
+   await fetch(API+'/payments/mock-settle?ref='+encodeURIComponent(d.provider_ref),{method:'POST'});
+   $('#flow').classList.add('hidden');$('#demo').classList.add('hidden');$('#success').classList.remove('hidden');$('#success').classList.add('fade');$('#okref').textContent='Ref: '+d.provider_ref+' · '+TIERS[tier][lang].n+' '+money(d.monthly_eur)+I[lang].mo;
+  }else{ location.href=d.checkout_url; } // live: redirect to Stripe/Paysera hosted (Apple Pay shows there)
+ }catch(e){$('#err').textContent='Kļūda: '+e.message;btn.disabled=false}
+};
+applyLang();
+</script>
+</body>
+</html>
