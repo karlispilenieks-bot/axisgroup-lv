@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>AXIS GROUP — Sistēma, ko nevajag būvēt no nulles</title>
+<title data-i18n="meta.title">AXIS GROUP — Sistēma, ko nevajag būvēt no nulles</title>
 <meta name="description" content="AXIS GROUP: zīmols, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz — tu pielāgo un publicē."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="icon" type="image/png" href="favicon.png"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 :root{
@@ -292,8 +294,66 @@ footer .bot{display:flex;justify-content:space-between;align-items:center;gap:20
 footer .bot a{color:var(--ink)}
 @media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}.ring{width:260px;height:260px}}
 
+/* ---------- LANG SWITCHER ---------- */
+.nav .langsw{display:flex;gap:4px}
+.nav .langsw button{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--tx-light);background:transparent;border:1px solid rgba(255,255,255,.14);padding:4px 7px;border-radius:6px;cursor:pointer;transition:.2s}
+.nav .langsw button:hover{color:#fff;border-color:rgba(255,255,255,.32)}
+.nav .langsw button.active{color:#161616;background:#e9e5dc;border-color:#e9e5dc}
+@media(max-width:900px){.nav .langsw button{padding:4px 6px}}
+/* ---------- STATEMENT SLOGAN ---------- */
+.statement .slogan{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--acc);margin-bottom:20px}
+/* ---------- FOUNDER PORTRAIT ---------- */
+.founder .fportrait{position:relative;margin:18px 0;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.founder .fportrait img{width:140px;height:140px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.16)}
+.founder .fcap{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#9aa0a6}
+/* ---------- PRICE REVEAL ---------- */
+.pricereveal{margin-top:28px}
+.prbtn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;background:var(--ink);color:#fff;border:none;padding:12px 18px;border-radius:7px;cursor:pointer;transition:.2s}
+.prbtn:hover{background:var(--acc);color:#161616}
+.prbtn .prtg{font-size:14px;line-height:1}
+.prpanel{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.prpanel.open{max-height:420px}
+.prinner{margin-top:18px;font-family:var(--mono);border-left:1px dashed rgba(0,0,0,.3);border-right:1px dashed rgba(0,0,0,.3);padding:18px 26px}
+.prow{display:flex;align-items:baseline;font-size:12px;letter-spacing:.08em;color:var(--tx-dark);padding:9px 0;border-bottom:1px dotted rgba(0,0,0,.2)}
+.prow:last-child{border-bottom:none}
+.prow .plbl{white-space:nowrap}
+.prow .plead{flex:1;border-bottom:1px dotted rgba(0,0,0,.3);margin:0 10px;transform:translateY(-3px)}
+.prow .pval{white-space:nowrap;background:var(--ink);color:var(--acc);padding:3px 9px;border-radius:4px}
+.prnote{font-family:var(--mono);font-size:11px;color:var(--tx-mut);margin-top:20px;letter-spacing:.04em;line-height:1.7;max-width:72ch}
+@media(prefers-reduced-motion:reduce){.prpanel{transition:none}}
+
 .prog{position:fixed;top:0;left:0;height:2px;background:var(--acc);z-index:120;width:0}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero .line{opacity:1;transform:none;animation:none}.ring svg{animation:none}html{scroll-behavior:auto}}
+
+/* before/after showcase */
+.ba-wrap{margin-top:48px}
+.ba-head{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--acc);margin-bottom:20px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ba-card{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;background:rgba(255,255,255,.03)}
+.ba-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.ba-nm{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:1px;color:#fff}
+.ba-coming{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:#161616;background:var(--acc);padding:3px 8px;border-radius:4px;font-weight:700}
+.ba-lk{font-family:var(--mono);font-size:11px;color:var(--acc);text-decoration:none}
+.ba-imgs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba-imgs figure{margin:0}
+.ba-imgs img{width:100%;height:210px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid rgba(255,255,255,.1);display:block}
+.ba-imgs figcaption{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--tx-lmut);margin-top:6px;text-align:center}
+.ba-new figcaption{color:var(--acc)}
+.ba-cat{font-family:var(--mono);font-size:11px;color:var(--tx-lmut);margin-top:12px;letter-spacing:.5px}
+/* market comparison */
+.mk{margin-top:40px;border-top:1px dashed rgba(0,0,0,.15);padding-top:32px}
+.mk-head{font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--acc);margin-bottom:12px}
+.mk-h2{font-size:24px;font-weight:800;margin:0 0 8px}
+.mk-sub{color:var(--tx-mut);font-size:14px;margin:0 0 20px;max-width:640px}
+.mk-table{border:1px solid rgba(0,0,0,.1);border-radius:10px;overflow:hidden}
+.mk-row{display:grid;grid-template-columns:2fr 1fr 1.3fr 1fr;gap:10px;padding:12px 16px;font-size:13px;border-bottom:1px solid rgba(0,0,0,.06);align-items:center}
+.mk-row:last-child{border-bottom:none}
+.mk-h{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--tx-mut);background:rgba(0,0,0,.03);font-weight:600}
+.mk-axis{font-family:var(--mono);color:var(--acc);font-weight:700}
+.mk-src{font-size:11px;color:var(--tx-mut);margin-top:14px;font-style:italic}
+.legal{font-family:var(--mono);font-size:10px;color:var(--tx-mut);opacity:.7;margin-top:10px;letter-spacing:.5px}
+@media(max-width:760px){.ba-grid{grid-template-columns:1fr}.ba-imgs img{height:170px}}
+@media(max-width:640px){.mk-row{grid-template-columns:1.6fr 1fr 1.2fr;font-size:12px}.mk-row span:nth-child(4){display:none}}
 </style>
 </head>
 <body>
@@ -303,40 +363,45 @@ footer .bot a{color:var(--ink)}
   <svg class="logo" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="3" stroke="#f5a623" stroke-width="1.1"/><path d="M4 17 L17 4 M7 20 L20 7 M3 12 L12 3 M12 21 L21 12" stroke="#f5a623" stroke-width="1" opacity=".85"/></svg>
   <span class="word">AXIS GROUP</span>
   <div class="links">
-    <a href="#sistema" data-sec="sistema">SISTĒMA</a>
-    <a href="#repo" data-sec="repo">REPO</a>
-    <a href="#darbi" data-sec="darbi">DARBI</a>
-    <a href="#cenas" data-sec="cenas" class="dot">CENAS</a>
-    <a href="#faq" data-sec="faq">FAQ</a>
-    <a href="#kontakti" data-sec="kontakti">KONTAKTI</a>
+    <a href="#sistema" data-sec="sistema" data-i18n="nav.sistema">SISTĒMA</a>
+    <a href="#repo" data-sec="repo" data-i18n="nav.repo">REPO</a>
+    <a href="#darbi" data-sec="darbi" data-i18n="nav.darbi">DARBI</a>
+    <a href="#cenas" data-sec="cenas" class="dot" data-i18n="nav.cenas">CENAS</a>
+    <a href="#faq" data-sec="faq" data-i18n="nav.faq">FAQ</a>
+    <a href="#kontakti" data-sec="kontakti" data-i18n="nav.kontakti">KONTAKTI</a>
+  </div>
+  <div class="langsw" id="langsw" role="group" aria-label="Language">
+    <button type="button" data-lang="lv">LV</button>
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="ru">RU</button>
   </div>
 </nav>
 
 <div class="minimap" id="minimap"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="scrollcue"><span class="tgt"></span> RITINI, LAI IEDZIĻINĀTOS</div>
-<div class="cornercta"><span class="tab">UZZINĀT VAIRĀK</span><div class="plus" onclick="document.getElementById('kontakti').scrollIntoView()">+</div></div>
+<div class="scrollcue"><span class="tgt"></span> <span data-i18n="cue">RITINI, LAI IEDZIĻINĀTOS</span></div>
+<div class="cornercta"><span class="tab" data-i18n="cta.tab">UZZINĀT VAIRĀK</span><div class="plus" onclick="document.getElementById('kontakti').scrollIntoView()">+</div></div>
 
 <div class="nlpop" id="nlpop">
   <button class="x" onclick="this.parentElement.classList.add('hide')">✕</button>
-  <h4>Šodien nepērc? Paliec tuvu.</h4>
-  <p>Viens īss epasts, kad sistēma mainās vai atveras jauna vieta. Nekā cita.</p>
-  <div class="row"><input placeholder="tavs@epasts.lv"/><button class="sub">PIETEIKTIES</button></div>
+  <h4 data-i18n="nl.h4">Šodien nepērc? Paliec tuvu.</h4>
+  <p data-i18n="nl.p">Viens īss epasts, kad sistēma mainās vai atveras jauna vieta. Nekā cita.</p>
+  <div class="row"><input data-i18n-placeholder="nl.ph" placeholder="tavs@epasts.lv"/><button class="sub" data-i18n="nl.sub">PIETEIKTIES</button></div>
 </div>
 
 <!-- HERO -->
 <header class="hero" id="top">
   <div class="half left">
-    <div class="eyebrow">AXIS GROUP · RĪGA · EST. 2026</div>
-    <h1><span class="line">Sistēma, ko</span><br/><span class="line">nevajag būvēt</span><br/><span class="line out">no nulles.</span></h1>
-    <p class="lede">Identitāte, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz — tu tikai pielāgo un publicē.</p>
-    <div class="meta">© AXIS GROUP — SISTĒMA, NEVIS STARTERIS</div>
+    <div class="eyebrow" data-i18n="hero.eyebrow.l">AXIS GROUP · RĪGA · EST. 2026</div>
+    <h1 data-i18n-html="hero.h1.l"><span class="line">Sistēma, ko</span><br/><span class="line">nevajag būvēt</span><br/><span class="line out">no nulles.</span></h1>
+    <p class="lede" data-i18n="hero.lede.l">Identitāte, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz — tu tikai pielāgo un publicē.</p>
+    <div class="meta" data-i18n="hero.meta.l">© AXIS GROUP — SISTĒMA, NEVIS STARTERIS</div>
   </div>
   <div class="half right">
-    <div class="eyebrow">01 — KĀPĒC TAS STRĀDĀ</div>
-    <h1><span class="line">Aģenti šeit</span><br/><span class="line">būvē iekšā,</span><br/><span class="line out">nevis pārbūvē.</span></h1>
-    <p class="lede">Kad konvencijas ir fiksētas, AI strādā tavā sistēmā — neizgudro jaunu arhitektūru katrā reizē. Tas pats princips zīmolam, lapai un saturam.</p>
-    <div class="bignum">SIMTIEM LĒMUMU · FIKSĒTI VIENREIZ</div>
-    <div class="meta">DOKUMENTĒTS · LASĀMS AĢENTIEM · GATAVS PRODUKCIJAI</div>
+    <div class="eyebrow" data-i18n="hero.eyebrow.r">01 — KĀPĒC TAS STRĀDĀ</div>
+    <h1 data-i18n-html="hero.h1.r"><span class="line">Aģenti šeit</span><br/><span class="line">būvē iekšā,</span><br/><span class="line out">nevis pārbūvē.</span></h1>
+    <p class="lede" data-i18n="hero.lede.r">Kad konvencijas ir fiksētas, AI strādā tavā sistēmā — neizgudro jaunu arhitektūru katrā reizē. Tas pats princips zīmolam, lapai un saturam.</p>
+    <div class="bignum" data-i18n="hero.bignum">SIMTIEM LĒMUMU · FIKSĒTI VIENREIZ</div>
+    <div class="meta" data-i18n="hero.meta.r">DOKUMENTĒTS · LASĀMS AĢENTIEM · GATAVS PRODUKCIJAI</div>
   </div>
   <div class="orb" id="orb"></div>
 </header>
@@ -344,32 +409,32 @@ footer .bot a{color:var(--ink)}
 <!-- COST -->
 <section class="cost" id="izmaksas">
   <div class="wrap">
-    <div class="sec-head reveal">02 — IMPROVIZĀCIJAS CENA</div>
+    <div class="sec-head reveal" data-i18n="cost.head">02 — IMPROVIZĀCIJAS CENA</div>
     <div class="grid">
       <div class="reveal">
-        <h2>Katrs projekts no nulles maksā dienas. Katru reizi.</h2>
-        <div class="stat"><div class="n">~40h</div><div class="l">STUNDAS ZAUDĒTAS <span class="chip">5 PILNAS DIENAS</span></div></div>
-        <p class="note">Tā ir daļa, ko neviens neiekļauj tāmetē un visi būvē no jauna. Dienas pazūd, pirms sākas īstais darbs.</p>
+        <h2 data-i18n="cost.h2">Katrs projekts no nulles maksā dienas. Katru reizi.</h2>
+        <div class="stat"><div class="n">~40h</div><div class="l" data-i18n-html="cost.stat">STUNDAS ZAUDĒTAS <span class="chip">5 PILNAS DIENAS</span></div></div>
+        <p class="note" data-i18n="cost.note">Tā ir daļa, ko neviens neiekļauj tāmē un visi būvē no jauna. Dienas pazūd, pirms sākas īstais darbs.</p>
       </div>
       <div class="ledger reveal">
-        <div class="lh"><span>TĀME</span><span>NEKAD NETĀMĒTS</span></div>
-        <div class="day"><div class="d"><span>DIENA 01</span><span>~8 H</span></div>
-          <div class="row"><span class="lbl">Logo + krāsu + tipogrāfijas sistēma</span><span class="lead"></span><span class="val">~5</span></div>
-          <div class="row"><span class="lbl">Novecojis saturs pēc publicēšanas</span><span class="lead"></span><span class="val">~3</span></div></div>
-        <div class="day"><div class="d"><span>DIENA 02</span><span>~8 H</span></div>
-          <div class="row"><span class="lbl">Mājaslapas skelets + preview</span><span class="lead"></span><span class="val">~4</span></div>
-          <div class="row"><span class="lbl">Kontaktforma + spam aizsardzība</span><span class="lead"></span><span class="val">~2</span></div>
-          <div class="row"><span class="lbl">SEO, OG attēli, sitemap</span><span class="lead"></span><span class="val">~2</span></div></div>
-        <div class="day"><div class="d"><span>DIENA 03</span><span>~8 H</span></div>
-          <div class="row"><span class="lbl">Tie paši 12 komponenti, atkal</span><span class="lead"></span><span class="val">~3</span></div>
-          <div class="row"><span class="lbl">Redirecti, analītika, video</span><span class="lead"></span><span class="val">~3</span></div>
-          <div class="row"><span class="lbl">Lint, formatējums, git hooks</span><span class="lead"></span><span class="val">~2</span></div></div>
-        <div class="day"><div class="d"><span>DIENA 04</span><span>~8 H</span></div>
-          <div class="row"><span class="lbl">Valodu maršruti + hreflang</span><span class="lead"></span><span class="val">~4</span></div>
-          <div class="row"><span class="lbl">Tulkojumi + valodu slēdzis</span><span class="lead"></span><span class="val">~4</span></div></div>
-        <div class="day"><div class="d"><span>DIENA 05</span><span>~8 H</span></div>
-          <div class="row"><span class="lbl">Katras lapas tulkošana manuāli</span><span class="lead"></span><span class="val">~5</span></div>
-          <div class="row inv"><span class="lbl">Per-valodas SEO + sitemap</span><span class="lead"></span><span class="val">~3</span></div></div>
+        <div class="lh"><span data-i18n="ledger.h1">TĀME</span><span data-i18n="ledger.h2">NEKAD NETĀMĒTS</span></div>
+        <div class="day"><div class="d"><span data-i18n="ledger.d1">DIENA 01</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r1">Logo + krāsu + tipogrāfijas sistēma</span><span class="lead"></span><span class="val">~5</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r2">Novecojis saturs pēc publicēšanas</span><span class="lead"></span><span class="val">~3</span></div></div>
+        <div class="day"><div class="d"><span data-i18n="ledger.d2">DIENA 02</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r3">Mājaslapas skelets + preview</span><span class="lead"></span><span class="val">~4</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r4">Kontaktforma + spam aizsardzība</span><span class="lead"></span><span class="val">~2</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r5">SEO, OG attēli, sitemap</span><span class="lead"></span><span class="val">~2</span></div></div>
+        <div class="day"><div class="d"><span data-i18n="ledger.d3">DIENA 03</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r6">Tie paši 12 komponenti, atkal</span><span class="lead"></span><span class="val">~3</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r7">Redirecti, analītika, video</span><span class="lead"></span><span class="val">~3</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r8">Lint, formatējums, git hooks</span><span class="lead"></span><span class="val">~2</span></div></div>
+        <div class="day"><div class="d"><span data-i18n="ledger.d4">DIENA 04</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r9">Valodu maršruti + hreflang</span><span class="lead"></span><span class="val">~4</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r10">Tulkojumi + valodu slēdzis</span><span class="lead"></span><span class="val">~4</span></div></div>
+        <div class="day"><div class="d"><span data-i18n="ledger.d5">DIENA 05</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl" data-i18n="ledger.r11">Katras lapas tulkošana manuāli</span><span class="lead"></span><span class="val">~5</span></div>
+          <div class="row inv"><span class="lbl" data-i18n="ledger.r12">Per-valodas SEO + sitemap</span><span class="lead"></span><span class="val">~3</span></div></div>
         <div class="measure"></div>
       </div>
     </div>
@@ -383,19 +448,19 @@ footer .bot a{color:var(--ink)}
 <section class="features dark" id="sistema">
   <div class="wrap">
     <div class="intro reveal">
-      <div class="sec-head">03 — SISTĒMA</div>
-      <h2>Katrs lēmums jau pieņemts. Tāpēc vari izlaist ceļu līdz darbam.</h2>
-      <p>Produkcijas pamats zem mūsu klientu darbiem: simtiem lēmumu par zīmolu, lapu, saturu, SEO un izvietošanu — pieņemti vienreiz un fiksēti. Kopē, pārsauc, publicē.</p>
+      <div class="sec-head" data-i18n="feat.head">03 — SISTĒMA</div>
+      <h2 data-i18n="feat.h2">Katrs lēmums jau pieņemts. Tāpēc vari izlaist ceļu līdz darbam.</h2>
+      <p data-i18n="feat.intro">Produkcijas pamats zem mūsu klientu darbiem: simtiem lēmumu par zīmolu, lapu, saturu, SEO un izvietošanu — pieņemti vienreiz un fiksēti. Kopē, pārsauc, publicē.</p>
     </div>
     <div class="plist">
-      <div class="pitem reveal"><div class="ph"><b>001 /</b> VIENA IDENTITĀTE</div><p>Logo, krāsas, tipogrāfija un balss kā sistēma, nevis fails. Katrs nesējs — lapa, video, dokuments — izskatās pēc viena zīmola.</p></div>
-      <div class="pitem reveal"><div class="ph"><b>002 /</b> LAPA, KAS KONVERTĒ</div><p>Skaidrs vēstījums, sociālais pierādījums, CTA un formas, kas strādā. Apmeklētājs kļūst par pieteikumu, nevis par statistiku.</p></div>
-      <div class="pitem reveal"><div class="ph"><b>003 /</b> AI SATURS BEZ HAOSA</div><p>Shorts, Reels un reklāmas ar tavu balsi un zīmolu. Fiksēta dizaina sistēma, aģents pārbauda pats savu darbu pārlūkā.</p></div>
-      <div class="pitem reveal"><div class="ph"><b>004 /</b> SEO NO PIRMĀS DIENAS</div><p>Per-lapas metadati, sitemap, OpenGraph ar automātisku attēlu apgriešanu, robots.txt. Nekas netiek pieskrūvēts nedēļu pirms palaišanas.</p></div>
-      <div class="pitem reveal"><div class="ph"><b>005 /</b> DAUDZVALODU VIENĀ KLIKŠĶĪ</div><p>Maršruti, hreflang, sitemap un valodu slēdzis jau savienoti. AI tulko visu lapu pēc klienta stila ceļveža — nepārraksta manuālus labojumus.</p></div>
-      <div class="pitem reveal"><div class="ph"><b>006 /</b> FORMAS + ANALĪTIKA</div><p>Spam aizsargātas formas, redirecti, analītika, skata pārejas. Vads, ko pārkonfigurē katrā projektā, jau ir savienots.</p></div>
-      <div class="pitem reveal"><div class="ph"><b>007 /</b> NODOŠANA BEZ ZVANIEM</div><p>Klients beidz rakstīt "kur ir mana sākumlapa". Dokumentēts, strukturēts, nododams. Rediģētājs zina, kur katrs dokuments dzīvo.</p></div>
-      <div class="pitem reveal"><div class="ph"><b>008 /</b> AĢENTIEM LASĀMS</div><p>AGENTS.md, llms.txt un Markdown dvīnis katrai lapai. AI strādā iekšā fiksētajos lēmumos — nevis piedāvā jaunu arhitektūru katrā palaidienā.</p></div>
+      <div class="pitem reveal"><div class="ph" data-i18n-html="feat.p1.h"><b>001 /</b> VIENA IDENTITĀTE</div><p data-i18n="feat.p1.p">Logo, krāsas, tipogrāfija un balss kā sistēma, nevis fails. Katrs nesējs — lapa, video, dokuments — izskatās pēc viena zīmola.</p></div>
+      <div class="pitem reveal"><div class="ph" data-i18n-html="feat.p2.h"><b>002 /</b> LAPA, KAS KONVERTĒ</div><p data-i18n="feat.p2.p">Skaidrs vēstījums, sociālais pierādījums, CTA un formas, kas strādā. Apmeklētājs kļūst par pieteikumu, nevis par statistiku.</p></div>
+      <div class="pitem reveal"><div class="ph" data-i18n-html="feat.p3.h"><b>003 /</b> AI SATURS BEZ HAOSA</div><p data-i18n="feat.p3.p">Shorts, Reels un reklāmas ar tavu balsi un zīmolu. Fiksēta dizaina sistēma, aģents pārbauda pats savu darbu pārlūkā.</p></div>
+      <div class="pitem reveal"><div class="ph" data-i18n-html="feat.p4.h"><b>004 /</b> SEO NO PIRMĀS DIENAS</div><p data-i18n="feat.p4.p">Per-lapas metadati, sitemap, OpenGraph ar automātisku attēlu apgriešanu, robots.txt. Nekas netiek pieskrūvēts nedēļu pirms palaišanas.</p></div>
+      <div class="pitem reveal"><div class="ph" data-i18n-html="feat.p5.h"><b>005 /</b> DAUDZVALODU VIENĀ KLIKŠĶĪ</div><p data-i18n="feat.p5.p">Maršruti, hreflang, sitemap un valodu slēdzis jau savienoti. AI tulko visu lapu pēc klienta stila ceļveža — nepārraksta manuālus labojumus.</p></div>
+      <div class="pitem reveal"><div class="ph" data-i18n-html="feat.p6.h"><b>006 /</b> FORMAS + ANALĪTIKA</div><p data-i18n="feat.p6.p">Spam aizsargātas formas, redirecti, analītika, skata pārejas. Vads, ko pārkonfigurē katrā projektā, jau ir savienots.</p></div>
+      <div class="pitem reveal"><div class="ph" data-i18n-html="feat.p7.h"><b>007 /</b> NODOŠANA BEZ ZVANIEM</div><p data-i18n="feat.p7.p">Klients beidz rakstīt "kur ir mana sākumlapa". Dokumentēts, strukturēts, nododams. Rediģētājs zina, kur katrs dokuments dzīvo.</p></div>
+      <div class="pitem reveal"><div class="ph" data-i18n-html="feat.p8.h"><b>008 /</b> AĢENTIEM LASĀMS</div><p data-i18n="feat.p8.p">AGENTS.md, llms.txt un Markdown dvīnis katrai lapai. AI strādā iekšā fiksētajos lēmumos — nevis piedāvā jaunu arhitektūru katrā palaišanā.</p></div>
     </div>
   </div>
 </section>
@@ -403,11 +468,11 @@ footer .bot a{color:var(--ink)}
 <!-- REPO / IDE -->
 <section class="repo dark" id="repo">
   <div class="wrap">
-    <div class="sec-head reveal" style="color:var(--acc)">04 — REPO / SISTĒMA</div>
+    <div class="sec-head reveal" style="color:var(--acc)" data-i18n="repo.head">04 — REPO / SISTĒMA</div>
     <div class="ide reveal">
       <div class="bar">
-        <div class="tabs"><span class="tab on">LAPA</span><span class="tab">ZĪMOLS</span></div>
-        <div class="center">ŠĪ IR REĀLĀ SISTĒMA.</div>
+        <div class="tabs"><span class="tab on" data-i18n="ide.tab.page">LAPA</span><span class="tab" data-i18n="ide.tab.brand">ZĪMOLS</span></div>
+        <div class="center" data-i18n="ide.center">ŠĪ IR REĀLĀ SISTĒMA.</div>
         <div class="keys"><span class="key">⌘ J</span><span class="key">⌘ K</span></div>
       </div>
       <div class="body">
@@ -445,7 +510,7 @@ footer .bot a{color:var(--ink)}
 11
 12
 13
-14</div><div class="src"><span class="h"># AXIS GROUP — Sistēma</span>
+14</div><div class="src" data-i18n-html="ide.readme"><span class="h"># AXIS GROUP — Sistēma</span>
 <span class="c">Viena identitāte, lapa un AI saturs. Lēmumi fiksēti vienreiz.</span>
 
 <span class="h">## Princips</span>
@@ -463,7 +528,7 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
           <div class="minimap2" id="idemini"></div>
         </div>
       </div>
-      <div class="term"><span class="p">axis@studio:~$</span> sākt-projektu <span class="c"># bezmaksas skice · bez abonementa</span><br/><span class="c">try: git, ls, tree, cat README.md</span></div>
+      <div class="term" data-i18n-html="ide.term"><span class="p">axis@studio:~$</span> sākt-projektu <span class="c"># bezmaksas skice · bez abonementa</span><br/><span class="c">try: git, ls, tree, cat README.md</span></div>
     </div>
   </div>
 </section>
@@ -472,12 +537,12 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
 <section class="showcase dark" id="darbi">
   <div class="wallbg" id="scwall"></div>
   <div class="wrap inner">
-    <div class="sec-head reveal" style="color:var(--acc)">05 — DARBI / PARAUGI</div>
-    <h2 class="reveal">Sistēma, kas jau strādā reālos projektos.</h2>
-    <div class="sub reveal">REĀLI KLIENTI · REĀLI TERMIŅI · <a href="#kontakti">NO STUDIJA LĪDZ PRODUKCIJAI</a></div>
+    <div class="sec-head reveal" style="color:var(--acc)" data-i18n="show.head">05 — DARBI / PARAUGI</div>
+    <h2 class="reveal" data-i18n="show.h2">Sistēma, kas jau strādā reālos projektos.</h2>
+    <div class="sub reveal" data-i18n-html="show.sub">REĀLI KLIENTI · REĀLI TERMIŅI · <a href="#kontakti">NO STUDIJA LĪDZ PRODUKCIJAI</a></div>
     <div class="agrid">
       <a class="acard reveal" href="https://poruka35.lv/" target="_blank" rel="noopener">
-        <pre>┌────────────────────────────────────────────────────────────────────┐
+        <pre data-i18n-html="ascii.p1">┌────────────────────────────────────────────────────────────────────┐
 │  ▣ AXIS                               SĀKUMS  PROJEKTS  KONTAKTI   │
 │────────────────────────────────────────────────────────────────────│
 │  poruka35.lv · jauns projekts · 34 apartamenti                     │
@@ -505,10 +570,10 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
 │──© AXIS GROUP──────────────────────────────────────────────────────│
 └────────────────────────────────────────────────────────────────────┘</pre>
         <div class="cap"><span class="nm">PORUKA 35</span><span class="lk">poruka35.lv ↗</span></div>
-        <div class="cat">NEKUSTAMAIS ĪPAŠUMS · JŪRMALA · 34 APARTAMENTI</div>
+        <div class="cat" data-i18n="cat.1">NEKUSTAMAIS ĪPAŠUMS · JŪRMALA · 34 APARTAMENTI</div>
       </a>
       <a class="acard reveal" href="https://estater.lv/" target="_blank" rel="noopener">
-        <pre>┌────────────────────────────────────────────────────────────────────┐
+        <pre data-i18n-html="ascii.p2">┌────────────────────────────────────────────────────────────────────┐
 │  ▣ AXIS                               ĪPAŠUMI  PAR MUMS  KONTAKTI  │
 │────────────────────────────────────────────────────────────────────│
 │  estater.lv · nekustamo īpašumu aģentūra                           │
@@ -536,10 +601,10 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
 │──© AXIS GROUP──────────────────────────────────────────────────────│
 └────────────────────────────────────────────────────────────────────┘</pre>
         <div class="cap"><span class="nm">ESTATER</span><span class="lk">estater.lv ↗</span></div>
-        <div class="cat">NEKUSTAMO ĪPAŠUMU AĢENTŪRA · RĪGA / JŪRMALA</div>
+        <div class="cat" data-i18n="cat.2">NEKUSTAMO ĪPAŠUMU AĢENTŪRA · RĪGA / JŪRMALA</div>
       </a>
       <a class="acard wide reveal" href="https://housemanager.lv/" target="_blank" rel="noopener">
-        <pre>┌────────────────────────────────────────────────────────────────────┐
+        <pre data-i18n-html="ascii.p3">┌────────────────────────────────────────────────────────────────────┐
 │  ▣ AXIS                               PAKALP.  PAR MUMS  KONTAKTI  │
 │────────────────────────────────────────────────────────────────────│
 │  housemanager.lv · EM apstiprināts pārvaldītājs                    │
@@ -567,8 +632,29 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
 │──© AXIS GROUP──────────────────────────────────────────────────────│
 └────────────────────────────────────────────────────────────────────┘</pre>
         <div class="cap"><span class="nm">HOUSE MANAGER</span><span class="lk">housemanager.lv ↗</span></div>
-        <div class="cat">NAMU APSAIMNIEKOŠANA · EM APSTIPRINĀTS PĀRVALDĪTĀJS</div>
+        <div class="cat" data-i18n="cat.3">NAMU APSAIMNIEKOŠANA · EM APSTIPRINĀTS PĀRVALDĪTĀJS</div>
       </a>
+    </div>
+    <div class="ba-wrap reveal">
+      <div class="ba-head" data-i18n="ba.head">PIRMS / PĒC — REĀLI UZLABOJUMI</div>
+      <div class="ba-grid">
+        <div class="ba-card">
+          <div class="ba-top"><span class="ba-nm" data-i18n="ba.hm.nm">HOUSE MANAGER</span><span class="ba-coming" data-i18n="ba.coming">COMING SOON</span></div>
+          <div class="ba-imgs">
+            <figure class="ba-old"><img src="showcase/old_housemanager.png" alt="House Manager — pirms" loading="lazy"/><figcaption data-i18n="ba.before">PIRMS</figcaption></figure>
+            <figure class="ba-new"><img src="showcase/new_housemanager.png" alt="House Manager — pēc" loading="lazy"/><figcaption data-i18n="ba.after">PĒC · AXIS</figcaption></figure>
+          </div>
+          <div class="ba-cat" data-i18n="ba.hm.cat">NAMU APSAIMNIEKOŠANA · JAUNĀ LAPA DRĪZUMĀ</div>
+        </div>
+        <div class="ba-card">
+          <div class="ba-top"><span class="ba-nm" data-i18n="ba.rn.nm">RIETUMU NAFTA</span><a class="ba-lk" href="https://rietumunafta.lv/" target="_blank" rel="noopener">rietumunafta.lv ↗</a></div>
+          <div class="ba-imgs">
+            <figure class="ba-old"><img src="showcase/old_rietumunafta.png" alt="Rietumu Nafta — pirms" loading="lazy"/><figcaption data-i18n="ba.before">PIRMS</figcaption></figure>
+            <figure class="ba-new"><img src="showcase/new_rietumunafta.png" alt="Rietumu Nafta — pēc" loading="lazy"/><figcaption data-i18n="ba.after">PĒC · AXIS</figcaption></figure>
+          </div>
+          <div class="ba-cat" data-i18n="ba.rn.cat">DEGVIELAS TIRDZNIECĪBA · KULDĪGA</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -577,40 +663,67 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
 <section class="statement dark" id="pieeja">
   <div class="wallbg" id="stwall"></div>
   <div class="ov">
-    <h3 class="reveal">Darbs, ko atceras.</h3>
-    <p class="q reveal">"Mēs nepārdodam starteri. Mēs atdodam dienas, kuras citi pavada būvējot to pašu no jauna."</p>
-    <div class="by reveal">KĀRLIS PILENIEKS · AXIS GROUP</div>
+    <div class="slogan reveal" data-i18n="st.slogan">Jauna ēra — vairs nav jāgaida uz ietiepīgu dizaineri.</div>
+    <h3 class="reveal" data-i18n="st.h3">Darbs, ko atceras.</h3>
+    <p class="q reveal" data-i18n="st.q">"Mēs nepārdodam starteri. Mēs atdodam dienas, kuras citi pavada, būvējot to pašu no jauna."</p>
+    <div class="by reveal" data-i18n="st.by">KĀRLIS PILENIEKS · AXIS GROUP</div>
   </div>
 </section>
 
 <!-- PRICING TICKET -->
 <section class="pricing" id="cenas">
   <div class="wrap">
-    <div class="sec-head reveal">06 — SĀKSIM</div>
+    <div class="sec-head reveal" data-i18n="pr.head">06 — SĀKSIM</div>
     <div class="top">
-      <h2 class="reveal">Viena sistēma.<br/>Bezmaksas skice.<br/>Bez abonementa.</h2>
-      <div class="trust reveal"><span class="avs"><span>P</span><span>E</span><span>H</span></span> REĀLI PROJEKTI · RĪGA · JŪRMALA</div>
+      <h2 class="reveal" data-i18n-html="pr.h2">Viena sistēma.<br/>Bezmaksas skice.<br/>Bez abonementa.</h2>
+      <div class="trust reveal" data-i18n-html="pr.trust"><span class="avs"><span>P</span><span>E</span><span>H</span></span> REĀLI PROJEKTI · RĪGA · JŪRMALA</div>
     </div>
     <div class="ticket reveal">
       <div class="perf"></div>
       <div class="left">
-        <div class="lbl">PIRMS PROJEKTA</div>
-        <div class="big">BEZMAKSAS</div>
-        <div class="sub">IDEJU SKICE · VIENREIZĒJS PROJEKTS</div>
+        <div class="lbl" data-i18n="pr.lbl">PIRMS PROJEKTA</div>
+        <div class="big" data-i18n="pr.big">BEZMAKSAS</div>
+        <div class="sub" data-i18n="pr.sub">IDEJU SKICE · VIENREIZĒJS PROJEKTS</div>
       </div>
       <div class="right">
         <ul class="inc">
-          <li><span class="n">01</span> KONCEPTS + DIZAINA VIRZIENS</li>
-          <li><span class="n">02</span> VIENA IDENTITĀTE VISIEM NESĒJIEM</li>
-          <li><span class="n">03</span> LAPA + SEO + DAUDZVALODU</li>
-          <li><span class="n">04</span> AI SATURS: SHORTS / REELS / REKLĀMAS</li>
-          <li><span class="n">05</span> TIEŠS ATBALSTS NO VEIDOTĀJA</li>
+          <li data-i18n-html="pr.inc1"><span class="n">01</span> KONCEPTS + DIZAINA VIRZIENS</li>
+          <li data-i18n-html="pr.inc2"><span class="n">02</span> VIENA IDENTITĀTE VISIEM NESĒJIEM</li>
+          <li data-i18n-html="pr.inc3"><span class="n">03</span> LAPA + SEO + DAUDZVALODU</li>
+          <li data-i18n-html="pr.inc4"><span class="n">04</span> AI SATURS: SHORTS / REELS / REKLĀMAS</li>
+          <li data-i18n-html="pr.inc5"><span class="n">05</span> TIEŠS ATBALSTS NO VEIDOTĀJA</li>
         </ul>
         <div class="ctrl">
-          <div class="toggle"><span class="on">LAPA</span><span>ZĪMOLS</span><span>AI</span></div>
-          <a class="get" href="#kontakti"><span>SĀKT</span><span>PROJEKTU</span><i class="bdg"></i></a>
+          <div class="toggle"><span class="on" data-i18n="pr.tg1">LAPA</span><span data-i18n="pr.tg2">ZĪMOLS</span><span data-i18n="pr.tg3">AI</span></div>
+          <a class="get" href="#kontakti"><span data-i18n="pr.get1">SĀKT</span><span data-i18n="pr.get2">PROJEKTU</span><i class="bdg"></i></a>
         </div>
       </div>
+    </div>
+    <div class="pricereveal reveal">
+      <button type="button" class="prbtn" id="prbtn" aria-expanded="false" aria-controls="prpanel"><span data-i18n="pr.show">Rādīt cenas</span><span class="prtg" aria-hidden="true">+</span></button>
+      <div class="prpanel" id="prpanel">
+        <div class="prinner">
+          <div class="prow"><span class="plbl" data-i18n="pr.srv1">Mājaslapa</span><span class="plead"></span><span class="pval"><span data-i18n="pr.from">no</span> €—</span></div>
+          <div class="prow"><span class="plbl" data-i18n="pr.srv2">Zīmols</span><span class="plead"></span><span class="pval"><span data-i18n="pr.from">no</span> €—</span></div>
+          <div class="prow"><span class="plbl" data-i18n="pr.srv3">AI saturs</span><span class="plead"></span><span class="pval"><span data-i18n="pr.from">no</span> €—</span></div>
+          <div class="prow"><span class="plbl" data-i18n="pr.srv4">Visa sistēma</span><span class="plead"></span><span class="pval"><span data-i18n="pr.from">no</span> €—</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="prnote reveal" data-i18n="pr.note">Abonements pieejams privāti pēc vienošanās — ar katru klientu strādājam individuāli.</p>
+    <div class="mk reveal">
+      <div class="mk-head" data-i18n="mk.head">SALĪDZINĀJUMS AR LATVIJAS TIRGU</div>
+      <h3 class="mk-h2" data-i18n="mk.h2">Caurspīdīgas cenas. Nekādu pārsteigumu.</h3>
+      <p class="mk-sub" data-i18n="mk.sub">Tipiskās cenas Latvijā (bez PVN) — lai redzi, kur atrodas AXIS. Par mūsu cenām vienojamies individuāli.</p>
+      <div class="mk-table">
+        <div class="mk-row mk-h"><span data-i18n="mk.c1">PAKALPOJUMS</span><span data-i18n="mk.c2">AXIS</span><span data-i18n="mk.c3">TIRGUS (LV)</span><span data-i18n="mk.c4">TERMIŅŠ</span></div>
+        <div class="mk-row"><span data-i18n="mk.r1">Mājaslapa / landing</span><span class="mk-axis"><span data-i18n="pr.from">no</span> €—</span><span>€295–1500</span><span data-i18n="mk.t1">1–2 ned</span></div>
+        <div class="mk-row"><span data-i18n="mk.r2">Uzņēmuma lapa</span><span class="mk-axis"><span data-i18n="pr.from">no</span> €—</span><span>€525–4500</span><span data-i18n="mk.t2">2–4 ned</span></div>
+        <div class="mk-row"><span data-i18n="mk.r3">Zīmols / logo</span><span class="mk-axis"><span data-i18n="pr.from">no</span> €—</span><span>€200–1200</span><span data-i18n="mk.t3">5–7 d</span></div>
+        <div class="mk-row"><span data-i18n="mk.r4">AI saturs</span><span class="mk-axis"><span data-i18n="pr.from">no</span> €—</span><span>€49–450</span><span data-i18n="mk.t4">1–5 d.d.</span></div>
+        <div class="mk-row"><span data-i18n="mk.r5">Uzturēšana</span><span class="mk-axis"><span data-i18n="pr.from">no</span> €—</span><span>€29–300/mēn</span><span data-i18n="mk.t5">ikmēneša</span></div>
+      </div>
+      <p class="mk-src" data-i18n="mk.src">Avots: Latvijas aģentūru publiskie cenrāži (AVENTOR, ~150 cenrāži, 2026). Cenas bez PVN 21%.</p>
     </div>
   </div>
 </section>
@@ -619,31 +732,35 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
 <section class="faq dark" id="faq">
   <div class="wallbg" id="faqwall"></div>
   <div class="wrap inner">
-    <div class="sec-head reveal" style="color:var(--acc)">07 — BUJ</div>
-    <h2 class="reveal">Jautājumi, pirms sākam.</h2>
-    <div class="qa reveal"><div class="q"><span class="idx">Q.001 /</span><span class="qt">Kas ir AXIS GROUP sistēma?</span><span class="tg">+</span></div><div class="a"><p>Viena identitāte, mājaslapa un AI saturs, būvēti uz fiksētiem lēmumiem — nevis katru projektu no nulles. Tu pielāgo un publicē, nevis izgudro arhitektūru no jauna.</p></div></div>
-    <div class="qa reveal"><div class="q"><span class="idx">Q.002 /</span><span class="qt">Vai tas strādā ar AI aģentiem?</span><span class="tg">+</span></div><div class="a"><p>Jā. AGENTS.md, llms.txt un Markdown dvīnis katrai lapai nozīmē, ka AI strādā iekšā fiksētajos lēmumos — nevis piedāvā jaunu arhitektūru katrā palaidienā.</p></div></div>
-    <div class="qa reveal"><div class="q"><span class="idx">Q.003 /</span><span class="qt">Kādas valodas atbalstāt?</span><span class="tg">+</span></div><div class="a"><p>LV / RU / EN ar maršrutiem, hreflang, sitemap un valodu slēdzi. AI tulko visu lapu vienā klikšķī pēc klienta stila ceļveža un nepārraksta manuālus labojumus.</p></div></div>
-    <div class="qa reveal"><div class="q"><span class="idx">Q.004 /</span><span class="qt">Cik maksā pirmais solis?</span><span class="tg">+</span></div><div class="a"><p>Pirmā ideju skice ir bezmaksas. Pēc tās vienojamies par apjomu un cenu — vienreizējs projekts, bez abonementa un bez slēptām maksām.</p></div></div>
-    <div class="qa reveal"><div class="q"><span class="idx">Q.005 /</span><span class="qt">Vai varu redzēt reālus darbus?</span><span class="tg">+</span></div><div class="a"><p>Jā — poruka35.lv, estater.lv un housemanager.lv ir dzīvas lapas, būvētas uz šīs pieejas. Tie ir reāli klienti ar reāliem termiņiem, nevis koncepti.</p></div></div>
-    <div class="qa reveal"><div class="q"><span class="idx">Q.006 /</span><span class="qt">Kas notiek pēc nodošanas?</span><span class="tg">+</span></div><div class="a"><p>Viss ir dokumentēts un strukturēts — klients zina, kur katrs dokuments dzīvo, un var rediģēt bez zvaniem. Tiešs atbalsts no veidotāja, ja vajag.</p></div></div>
-    <div class="qa reveal"><div class="q"><span class="idx">Q.007 /</span><span class="qt">Vai tas ir no-code rīks?</span><span class="tg">+</span></div><div class="a"><p>Nē. Tā ir reāla, produkcijas gatava sistēma ar reālu kodu. Tu iegūsti pilnu avotu un pielāgo to saviem projektiem — nevis drag-and-drop redaktoru.</p></div></div>
-    <div class="qa reveal"><div class="q"><span class="idx">Q.008 /</span><span class="qt">Kā sākt?</span><span class="tg">+</span></div><div class="a"><p>Raksti uz info@axisgroup.lv vai aizpildi formu zemāk. Atbildēsim ar konceptu, nevis solījumiem — pirmais solis ir bezmaksas ideju skice.</p></div></div>
+    <div class="sec-head reveal" style="color:var(--acc)" data-i18n="faq.head">07 — BUJ</div>
+    <h2 class="reveal" data-i18n="faq.h2">Jautājumi, pirms sākam.</h2>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.001 /</span><span class="qt" data-i18n="faq.q1">Kas ir AXIS GROUP sistēma?</span><span class="tg">+</span></div><div class="a"><p data-i18n="faq.a1">Viena identitāte, mājaslapa un AI saturs, būvēti uz fiksētiem lēmumiem — nevis katru projektu no nulles. Tu pielāgo un publicē, nevis izgudro arhitektūru no jauna.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.002 /</span><span class="qt" data-i18n="faq.q2">Vai tas strādā ar AI aģentiem?</span><span class="tg">+</span></div><div class="a"><p data-i18n="faq.a2">Jā. AGENTS.md, llms.txt un Markdown dvīnis katrai lapai nozīmē, ka AI strādā iekšā fiksētajos lēmumos — nevis piedāvā jaunu arhitektūru katrā palaišanā.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.003 /</span><span class="qt" data-i18n="faq.q3">Kādas valodas atbalstāt?</span><span class="tg">+</span></div><div class="a"><p data-i18n="faq.a3">LV / RU / EN ar maršrutiem, hreflang, sitemap un valodu slēdzi. AI tulko visu lapu vienā klikšķī pēc klienta stila ceļveža un nepārraksta manuālus labojumus.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.004 /</span><span class="qt" data-i18n="faq.q4">Cik maksā pirmais solis?</span><span class="tg">+</span></div><div class="a"><p data-i18n="faq.a4">Pirmā ideju skice ir bezmaksas. Pēc tās vienojamies par apjomu un cenu — vienreizējs projekts, bez abonementa un bez slēptām maksām.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.005 /</span><span class="qt" data-i18n="faq.q5">Vai varu redzēt reālus darbus?</span><span class="tg">+</span></div><div class="a"><p data-i18n="faq.a5">Jā — poruka35.lv, estater.lv un housemanager.lv ir dzīvas lapas, būvētas uz šīs pieejas. Tie ir reāli klienti ar reāliem termiņiem, nevis koncepti.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.006 /</span><span class="qt" data-i18n="faq.q6">Kas notiek pēc nodošanas?</span><span class="tg">+</span></div><div class="a"><p data-i18n="faq.a6">Viss ir dokumentēts un strukturēts — klients zina, kur katrs dokuments dzīvo, un var rediģēt bez zvaniem. Tiešs atbalsts no veidotāja, ja vajag.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.007 /</span><span class="qt" data-i18n="faq.q7">Vai tas ir no-code rīks?</span><span class="tg">+</span></div><div class="a"><p data-i18n="faq.a7">Nē. Tā ir reāla, produkcijas gatava sistēma ar reālu kodu. Tu iegūsti pilnu avotu un pielāgo to saviem projektiem — nevis drag-and-drop redaktoru.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.008 /</span><span class="qt" data-i18n="faq.q8">Kā sākt?</span><span class="tg">+</span></div><div class="a"><p data-i18n="faq.a8">Raksti uz info@axisgroup.lv vai aizpildi formu zemāk. Atbildēsim ar konceptu, nevis solījumiem — pirmais solis ir bezmaksas ideju skice.</p></div></div>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact" id="kontakti">
   <div class="wrap">
-    <div class="sec-head reveal">08 — KONTAKTI</div>
+    <div class="sec-head reveal" data-i18n="ct.head">08 — KONTAKTI</div>
     <div class="grid">
       <div class="founder reveal">
-        <div class="fhead"><div class="fn">Kārlis Pilenieks</div>
+        <div class="fhead"><div class="fn" data-i18n="ct.fn">Kārlis Pilenieks</div>
         <div class="fr">AXIS GROUP</div></div>
-        <p class="fquote">Sistēma, nevis starteris. Simtiem lēmumu, fiksēti vienreiz — lai tu vari sākt ar darbu, nevis ar būvēšanu.</p>
+        <div class="fportrait">
+          <img src="photos/karlis-v2a-upright.png" alt="Kārlis Pilenieks — AXIS GROUP" loading="lazy" onerror="this.style.display='none'"/>
+          <div class="fcap" data-i18n="ct.fcap">Kārlis Pilenieks · AXIS GROUP</div>
+        </div>
+        <p class="fquote" data-i18n="ct.fquote">Sistēma, nevis starteris. Simtiem lēmumu, fiksēti vienreiz — lai tu vari sākt ar darbu, nevis ar būvēšanu.</p>
         <div class="fmeta">
-          <span><span class="fdot"></span>Pieejams jauniem projektiem</span>
-          <span class="floc">Rīga, LV · GMT+2</span>
+          <span data-i18n-html="ct.avail"><span class="fdot"></span>Pieejams jauniem projektiem</span>
+          <span class="floc" data-i18n="ct.loc">Rīga, LV · GMT+2</span>
         </div>
         <div class="fm">
           <a href="tel:+37128681173">+371 28681173</a>
@@ -652,15 +769,15 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
         </div>
       </div>
       <div class="right reveal">
-        <h2>Uzbūvēsim<br/><span class="out">kaut ko WOW.</span></h2>
-        <p>Pastāsti par projektu — atbildēsim ar konceptu, nevis solījumiem. Pirmais solis ir bezmaksas ideju skice.</p>
+        <h2 data-i18n-html="ct.h2">Uzbūvēsim<br/><span class="out">kaut ko WOW.</span></h2>
+        <p data-i18n="ct.p">Pastāsti par projektu — atbildēsim ar konceptu, nevis solījumiem. Pirmais solis ir bezmaksas ideju skice.</p>
         <form class="cform" onsubmit="event.preventDefault();window.location.href='mailto:info@axisgroup.lv?subject=Projekts%20—%20'+encodeURIComponent(this.n.value||'AXIS')+'&body='+encodeURIComponent(this.m.value);">
-          <div class="field"><label>VĀRDS / UZŅĒMUMS</label><input name="n" placeholder="Tavs vārds" required/></div>
-          <div class="field"><label>EPASTS</label><input name="e" type="email" placeholder="tu@uznemums.lv" required/></div>
-          <div class="field"><label>PAR PROJEKTU</label><textarea name="m" placeholder="Ko gribi uzbūvēt?" required></textarea></div>
-          <button type="submit">SŪTĪT PROJEKTU →</button>
+          <div class="field"><label data-i18n="ct.lbl1">VĀRDS / UZŅĒMUMS</label><input name="n" data-i18n-placeholder="ct.ph1" placeholder="Tavs vārds" required/></div>
+          <div class="field"><label data-i18n="ct.lbl2">EPASTS</label><input name="e" type="email" data-i18n-placeholder="ct.ph2" placeholder="tu@uznemums.lv" required/></div>
+          <div class="field"><label data-i18n="ct.lbl3">PAR PROJEKTU</label><textarea name="m" data-i18n-placeholder="ct.ph3" placeholder="Ko gribi uzbūvēt?" required></textarea></div>
+          <button type="submit" data-i18n="ct.send">SŪTĪT PROJEKTU →</button>
         </form>
-        <div class="alt">Vai zvani / raksti: <a href="tel:+37128681173">+371 28681173</a> · <a href="mailto:karlis@axisgroup.lv">karlis@axisgroup.lv</a> · Rīga, Latvija</div>
+        <div class="alt" data-i18n-html="ct.alt">Vai zvani / raksti: <a href="tel:+37128681173">+371 28681173</a> · <a href="mailto:karlis@axisgroup.lv">karlis@axisgroup.lv</a> · Rīga, Latvija</div>
       </div>
     </div>
   </div>
@@ -671,9 +788,9 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
   <div class="ring">
     <svg viewBox="0 0 340 340">
       <defs><path id="c1" d="M170,170 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/><path id="c2" d="M170,170 m-115,0 a115,115 0 1,1 230,0 a115,115 0 1,1 -230,0"/><path id="c3" d="M170,170 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-      <text><textPath href="#c1">AXIS GROUP · SISTĒMA · AXIS GROUP · SISTĒMA · AXIS GROUP · SISTĒMA · </textPath></text>
-      <text><textPath href="#c2">ZĪMOLS · LAPA · AI SATURS · ZĪMOLS · LAPA · AI SATURS · </textPath></text>
-      <text><textPath href="#c3">RĪGA · LV · EST. 2026 · RĪGA · LV · EST. 2026 · </textPath></text>
+      <text><textPath href="#c1" data-i18n="ring.1">AXIS GROUP · SISTĒMA · AXIS GROUP · SISTĒMA · AXIS GROUP · SISTĒMA · </textPath></text>
+      <text><textPath href="#c2" data-i18n="ring.2">ZĪMOLS · LAPA · AI SATURS · ZĪMOLS · LAPA · AI SATURS · </textPath></text>
+      <text><textPath href="#c3" data-i18n="ring.3">RĪGA · LV · EST. 2026 · RĪGA · LV · EST. 2026 · </textPath></text>
     </svg>
     <div class="core">AXIS</div>
   </div>
@@ -681,22 +798,56 @@ nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div class="brand"><div class="bw">AXIS<br/>GROUP</div><p>Identitāte, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz.</p></div>
-      <div class="col"><h5>RESURSI</h5><a href="#sistema">SISTĒMA</a><a href="#darbi">DARBI</a><a href="#repo">REPO</a></div>
-      <div class="col"><h5>KONTAKTI</h5><a href="tel:+37128681173">+371 28681173</a><a href="mailto:karlis@axisgroup.lv">KARLIS@AXISGROUP.LV</a><a href="mailto:info@axisgroup.lv">INFO@AXISGROUP.LV</a><a href="#faq">BUJ</a></div>
+      <div class="brand"><div class="bw">AXIS<br/>GROUP</div><p data-i18n="ft.brand">Identitāte, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz.</p></div>
+      <div class="col"><h5 data-i18n="ft.res">RESURSI</h5><a href="#sistema" data-i18n="nav.sistema">SISTĒMA</a><a href="#darbi" data-i18n="nav.darbi">DARBI</a><a href="#repo" data-i18n="nav.repo">REPO</a></div>
+      <div class="col"><h5 data-i18n="nav.kontakti">KONTAKTI</h5><a href="tel:+37128681173">+371 28681173</a><a href="mailto:karlis@axisgroup.lv">KARLIS@AXISGROUP.LV</a><a href="mailto:info@axisgroup.lv">INFO@AXISGROUP.LV</a><a href="#faq" data-i18n="ft.faq">BUJ</a></div>
     </div>
-    <div class="bot"><span>© 2026 SIA Verta Studio · AXIS GROUP</span><span><a href="https://axisgroup.lv">axisgroup.lv</a> · Rīga, Latvija</span></div>
+    <div class="bot"><span>© 2026 AXIS GROUP</span><span data-i18n-html="ft.loc"><a href="https://axisgroup.lv">axisgroup.lv</a> · Rīga, Latvija</span></div>
+    <div class="legal" data-i18n="ft.legal">SIA VERTA Studio · Reģ. Nr. 40203794473 · Rīga, Latvija</div>
   </div>
 </footer>
 
 <script>
-// phrase wall
-const phrases=["SHIPPED NOT PROTOTYPED","REĀLI KLIENTI REĀLI TERMIŅI","SEŠI GADI PRODUKCIJAS LAPU","ATMAKSĀJĀS PIRMAJĀ BŪVĒ","BŪVĒTS UZ ŠĪS ARHITEKTŪRAS","NODOŠANA KLIENTIEM BEZ ZVANA","IZLASI TAD IZLEM","DARBS KO ATCERAS","VIENA IDENTITĀTE VISUR","NO STUDIJA LĪDZ PRODUKCIJAI","AMATS KO VAR KOPĒT","KATRA SADAĻA NOPELNĪJUSI VIETU","DIENAS ATPAKAĻ UZ KATRA PROJEKTA","AĢENTI ŠEIT BŪVĒ IEKŠĀ"];
-function fillWall(el,n,bold){let h='';for(let i=0;i<n;i++){const p=phrases[i%phrases.length];h+=(bold&&i%7===0?'<b>'+p+'</b>':p)+' · ';}el.innerHTML=h;}
-fillWall(document.getElementById('scwall'),200,false);
-fillWall(document.getElementById('stwall'),240,true);
-fillWall(document.getElementById('faqwall'),200,false);
-// dissolve tokens
+// ===== i18n: dictionaries + language engine =====
+const I18N={"lv": {"cat.1": "NEKUSTAMAIS ĪPAŠUMS · JŪRMALA · 34 APARTAMENTI", "cat.2": "NEKUSTAMO ĪPAŠUMU AĢENTŪRA · RĪGA / JŪRMALA", "cat.3": "NAMU APSAIMNIEKOŠANA · EM APSTIPRINĀTS PĀRVALDĪTĀJS", "cost.h2": "Katrs projekts no nulles maksā dienas. Katru reizi.", "cost.head": "02 — IMPROVIZĀCIJAS CENA", "cost.note": "Tā ir daļa, ko neviens neiekļauj tāmē un visi būvē no jauna. Dienas pazūd, pirms sākas īstais darbs.", "ct.fcap": "Kārlis Pilenieks · AXIS GROUP", "ct.fn": "Kārlis Pilenieks", "ct.fquote": "Sistēma, nevis starteris. Simtiem lēmumu, fiksēti vienreiz — lai tu vari sākt ar darbu, nevis ar būvēšanu.", "ct.head": "08 — KONTAKTI", "ct.lbl1": "VĀRDS / UZŅĒMUMS", "ct.lbl2": "EPASTS", "ct.lbl3": "PAR PROJEKTU", "ct.loc": "Rīga, LV · GMT+2", "ct.p": "Pastāsti par projektu — atbildēsim ar konceptu, nevis solījumiem. Pirmais solis ir bezmaksas ideju skice.", "ct.send": "SŪTĪT PROJEKTU →", "cta.tab": "UZZINĀT VAIRĀK", "cue": "RITINI, LAI IEDZIĻINĀTOS", "faq.a1": "Viena identitāte, mājaslapa un AI saturs, būvēti uz fiksētiem lēmumiem — nevis katru projektu no nulles. Tu pielāgo un publicē, nevis izgudro arhitektūru no jauna.", "faq.a2": "Jā. AGENTS.md, llms.txt un Markdown dvīnis katrai lapai nozīmē, ka AI strādā iekšā fiksētajos lēmumos — nevis piedāvā jaunu arhitektūru katrā palaišanā.", "faq.a3": "LV / RU / EN ar maršrutiem, hreflang, sitemap un valodu slēdzi. AI tulko visu lapu vienā klikšķī pēc klienta stila ceļveža un nepārraksta manuālus labojumus.", "faq.a4": "Pirmā ideju skice ir bezmaksas. Pēc tās vienojamies par apjomu un cenu — vienreizējs projekts, bez abonementa un bez slēptām maksām.", "faq.a5": "Jā — poruka35.lv, estater.lv un housemanager.lv ir dzīvas lapas, būvētas uz šīs pieejas. Tie ir reāli klienti ar reāliem termiņiem, nevis koncepti.", "faq.a6": "Viss ir dokumentēts un strukturēts — klients zina, kur katrs dokuments dzīvo, un var rediģēt bez zvaniem. Tiešs atbalsts no veidotāja, ja vajag.", "faq.a7": "Nē. Tā ir reāla, produkcijas gatava sistēma ar reālu kodu. Tu iegūsti pilnu avotu un pielāgo to saviem projektiem — nevis drag-and-drop redaktoru.", "faq.a8": "Raksti uz info@axisgroup.lv vai aizpildi formu zemāk. Atbildēsim ar konceptu, nevis solījumiem — pirmais solis ir bezmaksas ideju skice.", "faq.h2": "Jautājumi, pirms sākam.", "faq.head": "07 — BUJ", "faq.q1": "Kas ir AXIS GROUP sistēma?", "faq.q2": "Vai tas strādā ar AI aģentiem?", "faq.q3": "Kādas valodas atbalstāt?", "faq.q4": "Cik maksā pirmais solis?", "faq.q5": "Vai varu redzēt reālus darbus?", "faq.q6": "Kas notiek pēc nodošanas?", "faq.q7": "Vai tas ir no-code rīks?", "faq.q8": "Kā sākt?", "feat.h2": "Katrs lēmums jau pieņemts. Tāpēc vari izlaist ceļu līdz darbam.", "feat.head": "03 — SISTĒMA", "feat.intro": "Produkcijas pamats zem mūsu klientu darbiem: simtiem lēmumu par zīmolu, lapu, saturu, SEO un izvietošanu — pieņemti vienreiz un fiksēti. Kopē, pārsauc, publicē.", "feat.p1.p": "Logo, krāsas, tipogrāfija un balss kā sistēma, nevis fails. Katrs nesējs — lapa, video, dokuments — izskatās pēc viena zīmola.", "feat.p2.p": "Skaidrs vēstījums, sociālais pierādījums, CTA un formas, kas strādā. Apmeklētājs kļūst par pieteikumu, nevis par statistiku.", "feat.p3.p": "Shorts, Reels un reklāmas ar tavu balsi un zīmolu. Fiksēta dizaina sistēma, aģents pārbauda pats savu darbu pārlūkā.", "feat.p4.p": "Per-lapas metadati, sitemap, OpenGraph ar automātisku attēlu apgriešanu, robots.txt. Nekas netiek pieskrūvēts nedēļu pirms palaišanas.", "feat.p5.p": "Maršruti, hreflang, sitemap un valodu slēdzis jau savienoti. AI tulko visu lapu pēc klienta stila ceļveža — nepārraksta manuālus labojumus.", "feat.p6.p": "Spam aizsargātas formas, redirecti, analītika, skata pārejas. Vads, ko pārkonfigurē katrā projektā, jau ir savienots.", "feat.p7.p": "Klients beidz rakstīt \"kur ir mana sākumlapa\". Dokumentēts, strukturēts, nododams. Rediģētājs zina, kur katrs dokuments dzīvo.", "feat.p8.p": "AGENTS.md, llms.txt un Markdown dvīnis katrai lapai. AI strādā iekšā fiksētajos lēmumos — nevis piedāvā jaunu arhitektūru katrā palaišanā.", "ft.brand": "Identitāte, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz.", "ft.faq": "BUJ", "ft.res": "RESURSI", "hero.bignum": "SIMTIEM LĒMUMU · FIKSĒTI VIENREIZ", "hero.eyebrow.l": "AXIS GROUP · RĪGA · EST. 2026", "hero.eyebrow.r": "01 — KĀPĒC TAS STRĀDĀ", "hero.lede.l": "Identitāte, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz — tu tikai pielāgo un publicē.", "hero.lede.r": "Kad konvencijas ir fiksētas, AI strādā tavā sistēmā — neizgudro jaunu arhitektūru katrā reizē. Tas pats princips zīmolam, lapai un saturam.", "hero.meta.l": "© AXIS GROUP — SISTĒMA, NEVIS STARTERIS", "hero.meta.r": "DOKUMENTĒTS · LASĀMS AĢENTIEM · GATAVS PRODUKCIJAI", "ide.center": "ŠĪ IR REĀLĀ SISTĒMA.", "ide.tab.brand": "ZĪMOLS", "ide.tab.page": "LAPA", "ledger.d1": "DIENA 01", "ledger.d2": "DIENA 02", "ledger.d3": "DIENA 03", "ledger.d4": "DIENA 04", "ledger.d5": "DIENA 05", "ledger.h1": "TĀME", "ledger.h2": "NEKAD NETĀMĒTS", "ledger.r1": "Logo + krāsu + tipogrāfijas sistēma", "ledger.r10": "Tulkojumi + valodu slēdzis", "ledger.r11": "Katras lapas tulkošana manuāli", "ledger.r12": "Per-valodas SEO + sitemap", "ledger.r2": "Novecojis saturs pēc publicēšanas", "ledger.r3": "Mājaslapas skelets + preview", "ledger.r4": "Kontaktforma + spam aizsardzība", "ledger.r5": "SEO, OG attēli, sitemap", "ledger.r6": "Tie paši 12 komponenti, atkal", "ledger.r7": "Redirecti, analītika, video", "ledger.r8": "Lint, formatējums, git hooks", "ledger.r9": "Valodu maršruti + hreflang", "meta.title": "AXIS GROUP — Sistēma, ko nevajag būvēt no nulles", "nav.cenas": "CENAS", "nav.darbi": "DARBI", "nav.faq": "FAQ", "nav.kontakti": "KONTAKTI", "nav.repo": "REPO", "nav.sistema": "SISTĒMA", "nl.h4": "Šodien nepērc? Paliec tuvu.", "nl.p": "Viens īss epasts, kad sistēma mainās vai atveras jauna vieta. Nekā cita.", "nl.sub": "PIETEIKTIES", "pr.big": "BEZMAKSAS", "pr.from": "no", "pr.get1": "SĀKT", "pr.get2": "PROJEKTU", "pr.head": "06 — SĀKSIM", "pr.lbl": "PIRMS PROJEKTA", "pr.note": "Abonements pieejams privāti pēc vienošanās — ar katru klientu strādājam individuāli.", "pr.show": "Rādīt cenas", "pr.srv1": "Mājaslapa", "pr.srv2": "Zīmols", "pr.srv3": "AI saturs", "pr.srv4": "Visa sistēma", "pr.sub": "IDEJU SKICE · VIENREIZĒJS PROJEKTS", "pr.tg1": "LAPA", "pr.tg2": "ZĪMOLS", "pr.tg3": "AI", "repo.head": "04 — REPO / SISTĒMA", "ring.1": "AXIS GROUP · SISTĒMA · AXIS GROUP · SISTĒMA · AXIS GROUP · SISTĒMA · ", "ring.2": "ZĪMOLS · LAPA · AI SATURS · ZĪMOLS · LAPA · AI SATURS · ", "ring.3": "RĪGA · LV · EST. 2026 · RĪGA · LV · EST. 2026 · ", "show.h2": "Sistēma, kas jau strādā reālos projektos.", "show.head": "05 — DARBI / PARAUGI", "st.by": "KĀRLIS PILENIEKS · AXIS GROUP", "st.h3": "Darbs, ko atceras.", "st.q": "\"Mēs nepārdodam starteri. Mēs atdodam dienas, kuras citi pavada, būvējot to pašu no jauna.\"", "st.slogan": "Jauna ēra — vairs nav jāgaida uz ietiepīgu dizaineri.", "ascii.p1": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               SĀKUMS  PROJEKTS  KONTAKTI   │\n│────────────────────────────────────────────────────────────────────│\n│  poruka35.lv · jauns projekts · 34 apartamenti                     │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — JŪRMALA, PORUKA 35                                   │  │\n│  │                                                              │  │\n│  │  VIRSRAKSTS PAR PROJEKTU                                     │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ POGA → ]                                                  │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │       ATT       │  │       ATT       │  │       ATT       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   34 APARTAMENTI       LUMO REZIDENCE       LV / RU / EN           │\n│   ──────────────       ──────────────       ────────────           │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "ascii.p2": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               ĪPAŠUMI  PAR MUMS  KONTAKTI  │\n│────────────────────────────────────────────────────────────────────│\n│  estater.lv · nekustamo īpašumu aģentūra                           │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — PREMIUM ĪPAŠUMI                                      │  │\n│  │                                                              │  │\n│  │  VIRSRAKSTS PAR PROJEKTU                                     │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ POGA → ]                                                  │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │       ATT       │  │       ATT       │  │       ATT       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   RĪGA                 JŪRMALA              PIERĪGA                │\n│   ────                 ───────              ───────                │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "ascii.p3": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               PAKALP.  PAR MUMS  KONTAKTI  │\n│────────────────────────────────────────────────────────────────────│\n│  housemanager.lv · EM apstiprināts pārvaldītājs                    │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — NAMU APSAIMNIEKOŠANA                                 │  │\n│  │                                                              │  │\n│  │  VIRSRAKSTS PAR PROJEKTU                                     │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ POGA → ]                                                  │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │       ATT       │  │       ATT       │  │       ATT       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   PĀRVALDĪBA           EM APSTIPRINĀTS      ATSKAITES              │\n│   ──────────           ───────────────      ─────────              │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "cost.stat": "STUNDAS ZAUDĒTAS <span class=\"chip\">5 PILNAS DIENAS</span>", "ct.alt": "Vai zvani / raksti: <a href=\"tel:+37128681173\">+371 28681173</a> · <a href=\"mailto:karlis@axisgroup.lv\">karlis@axisgroup.lv</a> · Rīga, Latvija", "ct.avail": "<span class=\"fdot\"></span>Pieejams jauniem projektiem", "ct.h2": "Uzbūvēsim<br/><span class=\"out\">kaut ko WOW.</span>", "feat.p1.h": "<b>001 /</b> VIENA IDENTITĀTE", "feat.p2.h": "<b>002 /</b> LAPA, KAS KONVERTĒ", "feat.p3.h": "<b>003 /</b> AI SATURS BEZ HAOSA", "feat.p4.h": "<b>004 /</b> SEO NO PIRMĀS DIENAS", "feat.p5.h": "<b>005 /</b> DAUDZVALODU VIENĀ KLIKŠĶĪ", "feat.p6.h": "<b>006 /</b> FORMAS + ANALĪTIKA", "feat.p7.h": "<b>007 /</b> NODOŠANA BEZ ZVANIEM", "feat.p8.h": "<b>008 /</b> AĢENTIEM LASĀMS", "ft.loc": "<a href=\"https://axisgroup.lv\">axisgroup.lv</a> · Rīga, Latvija", "hero.h1.l": "<span class=\"line\">Sistēma, ko</span><br/><span class=\"line\">nevajag būvēt</span><br/><span class=\"line out\">no nulles.</span>", "hero.h1.r": "<span class=\"line\">Aģenti šeit</span><br/><span class=\"line\">būvē iekšā,</span><br/><span class=\"line out\">nevis pārbūvē.</span>", "ide.readme": "<span class=\"h\"># AXIS GROUP — Sistēma</span>\n<span class=\"c\">Viena identitāte, lapa un AI saturs. Lēmumi fiksēti vienreiz.</span>\n\n<span class=\"h\">## Princips</span>\nZīmols, mājaslapa un saturs kā <span class=\"s\">'viena sistēma'</span>,\nnevis atsevišķi faili. Tu <span class=\"b\">pielāgo un publicē</span>.\n\n<span class=\"h\">## Iekļauts</span>\n- Tokens: <span class=\"s\">'colors'</span>, <span class=\"s\">'type'</span>, <span class=\"s\">'motion'</span>\n- Komponenti: <span class=\"s\">'hero'</span>, <span class=\"s\">'cta'</span>, <span class=\"s\">'form'</span>\n- SEO: sitemap, OG, <span class=\"s\">'robots.txt'</span>\n- i18n: <span class=\"s\">'LV / RU / EN'</span>, hreflang\n- Aģentiem: <span class=\"s\">'AGENTS.md'</span>, <span class=\"s\">'llms.txt'</span>\n\n<span class=\"c\"># bezmaksas ideju skice pirms projekta</span>", "ide.term": "<span class=\"p\">axis@studio:~$</span> sākt-projektu <span class=\"c\"># bezmaksas skice · bez abonementa</span><br/><span class=\"c\">try: git, ls, tree, cat README.md</span>", "pr.h2": "Viena sistēma.<br/>Bezmaksas skice.<br/>Bez abonementa.", "pr.inc1": "<span class=\"n\">01</span> KONCEPTS + DIZAINA VIRZIENS", "pr.inc2": "<span class=\"n\">02</span> VIENA IDENTITĀTE VISIEM NESĒJIEM", "pr.inc3": "<span class=\"n\">03</span> LAPA + SEO + DAUDZVALODU", "pr.inc4": "<span class=\"n\">04</span> AI SATURS: SHORTS / REELS / REKLĀMAS", "pr.inc5": "<span class=\"n\">05</span> TIEŠS ATBALSTS NO VEIDOTĀJA", "pr.trust": "<span class=\"avs\"><span>P</span><span>E</span><span>H</span></span> REĀLI PROJEKTI · RĪGA · JŪRMALA", "show.sub": "REĀLI KLIENTI · REĀLI TERMIŅI · <a href=\"#kontakti\">NO STUDIJA LĪDZ PRODUKCIJAI</a>", "ct.ph1": "Tavs vārds", "ct.ph2": "tu@uznemums.lv", "ct.ph3": "Ko gribi uzbūvēt?", "nl.ph": "tavs@epasts.lv", "meta.desc": "AXIS GROUP: zīmols, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz — tu pielāgo un publicē.", "ba.head": "PIRMS / PĒC — REĀLI UZLABOJUMI", "ba.before": "PIRMS", "ba.after": "PĒC · AXIS", "ba.coming": "COMING SOON", "ba.hm.nm": "HOUSE MANAGER", "ba.hm.cat": "NAMU APSAIMNIEKOŠANA · JAUNĀ LAPA DRĪZUMĀ", "ba.rn.nm": "RIETUMU NAFTA", "ba.rn.cat": "DEGVIELAS TIRDZNIECĪBA · KULDĪGA", "mk.head": "SALĪDZINĀJUMS AR LATVIJAS TIRGU", "mk.h2": "Caurspīdīgas cenas. Nekādu pārsteigumu.", "mk.sub": "Tipiskās cenas Latvijā (bez PVN) — lai redzi, kur atrodas AXIS. Par mūsu cenām vienojamies individuāli.", "mk.c1": "PAKALPOJUMS", "mk.c2": "AXIS", "mk.c3": "TIRGUS (LV)", "mk.c4": "TERMIŅŠ", "mk.r1": "Mājaslapa / landing", "mk.r2": "Uzņēmuma lapa", "mk.r3": "Zīmols / logo", "mk.r4": "AI saturs", "mk.r5": "Uzturēšana", "mk.t1": "1–2 ned", "mk.t2": "2–4 ned", "mk.t3": "5–7 d", "mk.t4": "1–5 d.d.", "mk.t5": "ikmēneša", "mk.src": "Avots: Latvijas aģentūru publiskie cenrāži (AVENTOR, ~150 cenrāži, 2026). Cenas bez PVN 21%.", "ft.legal": "SIA VERTA Studio · Reģ. Nr. 40203794473 · Rīga, Latvija"}, "en": {"meta.title": "AXIS GROUP — A system you never build from scratch", "meta.desc": "AXIS GROUP: brand, website and AI content as one system. Decisions made once — you adapt and publish.", "nav.sistema": "SYSTEM", "nav.repo": "REPO", "nav.darbi": "WORK", "nav.cenas": "PRICING", "nav.faq": "FAQ", "nav.kontakti": "CONTACT", "cue": "SCROLL TO GO DEEPER", "cta.tab": "LEARN MORE", "nl.h4": "Not buying today? Stay close.", "nl.p": "One short email when the system changes or a new slot opens. Nothing else.", "nl.ph": "you@email.com", "nl.sub": "SUBSCRIBE", "hero.eyebrow.l": "AXIS GROUP · RIGA · EST. 2026", "hero.h1.l": "<span class=\"line\">A system you</span><br/><span class=\"line\">never build</span><br/><span class=\"line out\">from scratch.</span>", "hero.lede.l": "Identity, website and AI content as one system. Decisions made once — you just adapt and publish.", "hero.meta.l": "© AXIS GROUP — A SYSTEM, NOT A STARTER KIT", "hero.eyebrow.r": "01 — WHY IT WORKS", "hero.h1.r": "<span class=\"line\">Agents build</span><br/><span class=\"line\">inside it,</span><br/><span class=\"line out\">not around it.</span>", "hero.lede.r": "Once conventions are fixed, AI works inside your system — it doesn't invent a new architecture every time. The same principle for brand, site and content.", "hero.bignum": "HUNDREDS OF DECISIONS · FIXED ONCE", "hero.meta.r": "DOCUMENTED · AGENT-READABLE · PRODUCTION-READY", "cost.head": "02 — THE PRICE OF IMPROVISATION", "cost.h2": "Every project from scratch costs days. Every single time.", "cost.stat": "HOURS LOST <span class=\"chip\">5 FULL DAYS</span>", "cost.note": "That's the part nobody puts in the estimate and everyone rebuilds from scratch. Days vanish before the real work begins.", "ledger.h1": "ESTIMATE", "ledger.h2": "NEVER ESTIMATED", "ledger.d1": "DAY 01", "ledger.d2": "DAY 02", "ledger.d3": "DAY 03", "ledger.d4": "DAY 04", "ledger.d5": "DAY 05", "ledger.r1": "Logo + colour + typography system", "ledger.r2": "Content that ages after launch", "ledger.r3": "Website skeleton + preview", "ledger.r4": "Contact form + spam protection", "ledger.r5": "SEO, OG images, sitemap", "ledger.r6": "The same 12 components, again", "ledger.r7": "Redirects, analytics, video", "ledger.r8": "Lint, formatting, git hooks", "ledger.r9": "Language routes + hreflang", "ledger.r10": "Translations + language switcher", "ledger.r11": "Translating every page by hand", "ledger.r12": "Per-language SEO + sitemap", "feat.head": "03 — THE SYSTEM", "feat.h2": "Every decision is already made. So you can skip the road to the work.", "feat.intro": "The production foundation under our clients' work: hundreds of decisions about brand, site, content, SEO and deployment — made once and fixed. Copy, rename, publish.", "feat.p1.h": "<b>001 /</b> ONE IDENTITY", "feat.p1.p": "Logo, colours, typography and voice as a system, not a file. Every medium — site, video, document — looks like one brand.", "feat.p2.h": "<b>002 /</b> A SITE THAT CONVERTS", "feat.p2.p": "A clear message, social proof, CTAs and forms that work. A visitor becomes a lead, not a statistic.", "feat.p3.h": "<b>003 /</b> AI CONTENT WITHOUT CHAOS", "feat.p3.p": "Shorts, Reels and ads in your voice and brand. A fixed design system; the agent checks its own work in the browser.", "feat.p4.h": "<b>004 /</b> SEO FROM DAY ONE", "feat.p4.p": "Per-page metadata, sitemap, OpenGraph with automatic image cropping, robots.txt. Nothing gets bolted on a week before launch.", "feat.p5.h": "<b>005 /</b> MULTILINGUAL IN ONE CLICK", "feat.p5.p": "Routes, hreflang, sitemap and a language switcher already wired together. AI translates the whole site to the client's style guide — without overwriting manual edits.", "feat.p6.h": "<b>006 /</b> FORMS + ANALYTICS", "feat.p6.p": "Spam-protected forms, redirects, analytics, view transitions. The wiring every project reconfigures is already connected.", "feat.p7.h": "<b>007 /</b> HANDOVER WITHOUT CALLS", "feat.p7.p": "The client stops writing \"where is my homepage\". Documented, structured, handover-ready. The editor knows where every document lives.", "feat.p8.h": "<b>008 /</b> AGENT-READABLE", "feat.p8.p": "AGENTS.md, llms.txt and a Markdown twin for every page. AI works inside the fixed decisions — instead of proposing a new architecture on every run.", "repo.head": "04 — REPO / SYSTEM", "ide.tab.page": "PAGE", "ide.tab.brand": "BRAND", "ide.center": "THIS IS THE REAL SYSTEM.", "ide.readme": "<span class=\"h\"># AXIS GROUP — System</span>\n<span class=\"c\">One identity, site and AI content. Decisions fixed once.</span>\n\n<span class=\"h\">## Principle</span>\nBrand, website and content as <span class=\"s\">'one system'</span>,\nnot separate files. You <span class=\"b\">adapt and publish</span>.\n\n<span class=\"h\">## Included</span>\n- Tokens: <span class=\"s\">'colors'</span>, <span class=\"s\">'type'</span>, <span class=\"s\">'motion'</span>\n- Components: <span class=\"s\">'hero'</span>, <span class=\"s\">'cta'</span>, <span class=\"s\">'form'</span>\n- SEO: sitemap, OG, <span class=\"s\">'robots.txt'</span>\n- i18n: <span class=\"s\">'LV / RU / EN'</span>, hreflang\n- For agents: <span class=\"s\">'AGENTS.md'</span>, <span class=\"s\">'llms.txt'</span>\n\n<span class=\"c\"># free idea sketch before the project</span>", "ide.term": "<span class=\"p\">axis@studio:~$</span> start-project <span class=\"c\"># free sketch · no subscription</span><br/><span class=\"c\">try: git, ls, tree, cat README.md</span>", "show.head": "05 — WORK / EXAMPLES", "show.h2": "A system already working on real projects.", "show.sub": "REAL CLIENTS · REAL DEADLINES · <a href=\"#kontakti\">FROM STUDIO TO PRODUCTION</a>", "cat.1": "REAL ESTATE · JURMALA · 34 APARTMENTS", "cat.2": "REAL ESTATE AGENCY · RIGA / JURMALA", "cat.3": "PROPERTY MANAGEMENT · EM-CERTIFIED MANAGER", "st.slogan": "A new era — no more waiting on a stubborn designer.", "st.h3": "Work people remember.", "st.q": "\"We don't sell a starter kit. We give back the days others spend rebuilding the same thing from scratch.\"", "st.by": "KĀRLIS PILENIEKS · AXIS GROUP", "pr.head": "06 — LET'S START", "pr.h2": "One system.<br/>Free sketch.<br/>No subscription.", "pr.trust": "<span class=\"avs\"><span>P</span><span>E</span><span>H</span></span> REAL PROJECTS · RIGA · JURMALA", "pr.lbl": "BEFORE THE PROJECT", "pr.big": "FREE", "pr.sub": "IDEA SKETCH · ONE-OFF PROJECT", "pr.inc1": "<span class=\"n\">01</span> CONCEPT + DESIGN DIRECTION", "pr.inc2": "<span class=\"n\">02</span> ONE IDENTITY ACROSS EVERY MEDIUM", "pr.inc3": "<span class=\"n\">03</span> SITE + SEO + MULTILINGUAL", "pr.inc4": "<span class=\"n\">04</span> AI CONTENT: SHORTS / REELS / ADS", "pr.inc5": "<span class=\"n\">05</span> DIRECT SUPPORT FROM THE BUILDER", "pr.tg1": "PAGE", "pr.tg2": "BRAND", "pr.tg3": "AI", "pr.get1": "START", "pr.get2": "PROJECT", "pr.show": "Show prices", "pr.srv1": "Website", "pr.srv2": "Brand", "pr.srv3": "AI content", "pr.srv4": "Full system", "pr.from": "from", "pr.note": "Subscription available privately by agreement — we work with each client individually.", "faq.head": "07 — FAQ", "faq.h2": "Questions before we start.", "faq.q1": "What is the AXIS GROUP system?", "faq.a1": "One identity, website and AI content, built on fixed decisions — not every project from scratch. You adapt and publish instead of reinventing the architecture.", "faq.q2": "Does it work with AI agents?", "faq.a2": "Yes. AGENTS.md, llms.txt and a Markdown twin for every page mean AI works inside the fixed decisions — instead of proposing a new architecture on every run.", "faq.q3": "Which languages do you support?", "faq.a3": "LV / RU / EN with routes, hreflang, sitemap and a language switcher. AI translates the whole site in one click to the client's style guide and never overwrites manual edits.", "faq.q4": "What does the first step cost?", "faq.a4": "The first idea sketch is free. After it we agree on scope and price — a one-off project, no subscription and no hidden fees.", "faq.q5": "Can I see real work?", "faq.a5": "Yes — poruka35.lv, estater.lv and housemanager.lv are live sites built on this approach. Real clients with real deadlines, not concepts.", "faq.q6": "What happens after handover?", "faq.a6": "Everything is documented and structured — the client knows where every document lives and can edit without calls. Direct support from the builder if needed.", "faq.q7": "Is this a no-code tool?", "faq.a7": "No. It's a real, production-ready system with real code. You get the full source and adapt it to your projects — not a drag-and-drop editor.", "faq.q8": "How do I start?", "faq.a8": "Write to info@axisgroup.lv or fill in the form below. We'll reply with a concept, not promises — the first step is a free idea sketch.", "ct.head": "08 — CONTACT", "ct.fn": "Kārlis Pilenieks", "ct.fcap": "Kārlis Pilenieks · AXIS GROUP", "ct.fquote": "A system, not a starter kit. Hundreds of decisions, fixed once — so you can start with the work, not the building.", "ct.avail": "<span class=\"fdot\"></span>Available for new projects", "ct.loc": "Riga, LV · GMT+2", "ct.h2": "Let's build<br/><span class=\"out\">something WOW.</span>", "ct.p": "Tell us about the project — we'll reply with a concept, not promises. The first step is a free idea sketch.", "ct.lbl1": "NAME / COMPANY", "ct.lbl2": "EMAIL", "ct.lbl3": "ABOUT THE PROJECT", "ct.ph1": "Your name", "ct.ph2": "you@company.com", "ct.ph3": "What do you want to build?", "ct.send": "SEND PROJECT →", "ct.alt": "Or call / write: <a href=\"tel:+37128681173\">+371 28681173</a> · <a href=\"mailto:karlis@axisgroup.lv\">karlis@axisgroup.lv</a> · Riga, Latvia", "ring.1": "AXIS GROUP · SYSTEM · AXIS GROUP · SYSTEM · AXIS GROUP · SYSTEM · ", "ring.2": "BRAND · SITE · AI CONTENT · BRAND · SITE · AI CONTENT · ", "ring.3": "RIGA · LV · EST. 2026 · RIGA · LV · EST. 2026 · ", "ft.brand": "Identity, website and AI content as one system. Decisions made once.", "ft.res": "RESOURCES", "ft.faq": "FAQ", "ft.loc": "<a href=\"https://axisgroup.lv\">axisgroup.lv</a> · Riga, Latvia", "ascii.p1": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               HOME  PROJECT  CONTACT       │\n│────────────────────────────────────────────────────────────────────│\n│  poruka35.lv · new development · 34 apartments                     │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — JURMALA, PORUKA 35                                   │  │\n│  │                                                              │  │\n│  │  HEADLINE ABOUT THE PROJECT                                  │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ BUTTON → ]                                                │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │       IMG       │  │       IMG       │  │       IMG       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   34 APARTMENTS        LUMO REZIDENCE       LV / RU / EN           │\n│   ─────────────        ──────────────       ────────────           │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "ascii.p2": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               LISTINGS  ABOUT  CONTACT     │\n│────────────────────────────────────────────────────────────────────│\n│  estater.lv · real estate agency                                   │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — PREMIUM LISTINGS                                     │  │\n│  │                                                              │  │\n│  │  HEADLINE ABOUT THE PROJECT                                  │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ BUTTON → ]                                                │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │       IMG       │  │       IMG       │  │       IMG       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   RIGA                 JURMALA              RIGA REGION            │\n│   ────                 ───────              ───────────            │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "ascii.p3": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               SERVICES  ABOUT  CONTACT     │\n│────────────────────────────────────────────────────────────────────│\n│  housemanager.lv · EM-certified manager                            │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — PROPERTY MANAGEMENT                                  │  │\n│  │                                                              │  │\n│  │  HEADLINE ABOUT THE PROJECT                                  │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ BUTTON → ]                                                │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │       IMG       │  │       IMG       │  │       IMG       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   MANAGEMENT           EM CERTIFIED         REPORTS                │\n│   ──────────           ────────────         ───────                │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "ba.head": "BEFORE / AFTER — REAL UPGRADES", "ba.before": "BEFORE", "ba.after": "AFTER · AXIS", "ba.coming": "COMING SOON", "ba.hm.nm": "HOUSE MANAGER", "ba.hm.cat": "PROPERTY MANAGEMENT · NEW SITE COMING SOON", "ba.rn.nm": "RIETUMU NAFTA", "ba.rn.cat": "FUEL TRADING · KULDĪGA", "mk.head": "COMPARED TO THE LATVIAN MARKET", "mk.h2": "Transparent pricing. No surprises.", "mk.sub": "Typical prices in Latvia (excl. VAT) — so you can see where AXIS stands. Our prices are agreed individually.", "mk.c1": "SERVICE", "mk.c2": "AXIS", "mk.c3": "MARKET (LV)", "mk.c4": "TIMELINE", "mk.r1": "Website / landing", "mk.r2": "Business website", "mk.r3": "Brand / logo", "mk.r4": "AI content", "mk.r5": "Maintenance", "mk.t1": "1–2 wks", "mk.t2": "2–4 wks", "mk.t3": "5–7 days", "mk.t4": "1–5 bus. days", "mk.t5": "monthly", "mk.src": "Source: public price lists of Latvian agencies (AVENTOR, ~150 price lists, 2026). Prices excl. 21% VAT.", "ft.legal": "VERTA Studio LLC · Reg. No. 40203794473 · Riga, Latvia"}, "ru": {"meta.title": "AXIS GROUP — Система, которую не нужно строить с нуля", "meta.desc": "AXIS GROUP: бренд, сайт и AI-контент как одна система. Решения приняты один раз — вы адаптируете и публикуете.", "nav.sistema": "СИСТЕМА", "nav.repo": "REPO", "nav.darbi": "РАБОТЫ", "nav.cenas": "ЦЕНЫ", "nav.faq": "FAQ", "nav.kontakti": "КОНТАКТЫ", "cue": "ЛИСТАЙТЕ, ЧТОБЫ ПОГРУЗИТЬСЯ", "cta.tab": "УЗНАТЬ БОЛЬШЕ", "nl.h4": "Не покупаете сегодня? Оставайтесь на связи.", "nl.p": "Одно короткое письмо, когда система меняется или открывается новое место. Больше ничего.", "nl.ph": "vash@pochta.ru", "nl.sub": "ПОДПИСАТЬСЯ", "hero.eyebrow.l": "AXIS GROUP · РИГА · EST. 2026", "hero.h1.l": "<span class=\"line\">Система, которую</span><br/><span class=\"line\">не нужно строить</span><br/><span class=\"line out\">с нуля.</span>", "hero.lede.l": "Айдентика, сайт и AI-контент как одна система. Решения приняты один раз — вы лишь адаптируете и публикуете.", "hero.meta.l": "© AXIS GROUP — СИСТЕМА, А НЕ СТАРТЕР", "hero.eyebrow.r": "01 — ПОЧЕМУ ЭТО РАБОТАЕТ", "hero.h1.r": "<span class=\"line\">Агенты строят</span><br/><span class=\"line\">внутри неё,</span><br/><span class=\"line out\">а не заново.</span>", "hero.lede.r": "Когда конвенции зафиксированы, AI работает внутри вашей системы — не изобретает новую архитектуру каждый раз. Тот же принцип для бренда, сайта и контента.", "hero.bignum": "СОТНИ РЕШЕНИЙ · ЗАФИКСИРОВАНЫ ОДИН РАЗ", "hero.meta.r": "ДОКУМЕНТИРОВАНО · ЧИТАЕМО АГЕНТАМИ · ГОТОВО К ПРОДАКШЕНУ", "cost.head": "02 — ЦЕНА ИМПРОВИЗАЦИИ", "cost.h2": "Каждый проект с нуля стоит дней. Каждый раз.", "cost.stat": "ПОТЕРЯНО ЧАСОВ <span class=\"chip\">5 ПОЛНЫХ ДНЕЙ</span>", "cost.note": "Это та часть, которую никто не включает в смету и все строят заново. Дни исчезают до того, как начинается настоящая работа.", "ledger.h1": "СМЕТА", "ledger.h2": "НИКОГДА НЕ В СМЕТЕ", "ledger.d1": "ДЕНЬ 01", "ledger.d2": "ДЕНЬ 02", "ledger.d3": "ДЕНЬ 03", "ledger.d4": "ДЕНЬ 04", "ledger.d5": "ДЕНЬ 05", "ledger.r1": "Логотип + цвета + система типографики", "ledger.r2": "Контент, устаревающий после запуска", "ledger.r3": "Каркас сайта + превью", "ledger.r4": "Форма связи + защита от спама", "ledger.r5": "SEO, OG-изображения, sitemap", "ledger.r6": "Те же 12 компонентов, снова", "ledger.r7": "Редиректы, аналитика, видео", "ledger.r8": "Линт, форматирование, git hooks", "ledger.r9": "Языковые маршруты + hreflang", "ledger.r10": "Переводы + переключатель языков", "ledger.r11": "Ручной перевод каждой страницы", "ledger.r12": "SEO + sitemap для каждого языка", "feat.head": "03 — СИСТЕМА", "feat.h2": "Каждое решение уже принято. Поэтому можно пропустить путь к работе.", "feat.intro": "Продакшен-основа под работами наших клиентов: сотни решений о бренде, сайте, контенте, SEO и деплое — приняты один раз и зафиксированы. Копируйте, переименуйте, публикуйте.", "feat.p1.h": "<b>001 /</b> ЕДИНАЯ АЙДЕНТИКА", "feat.p1.p": "Логотип, цвета, типографика и голос как система, а не файл. Каждый носитель — сайт, видео, документ — выглядит как один бренд.", "feat.p2.h": "<b>002 /</b> САЙТ, КОТОРЫЙ КОНВЕРТИРУЕТ", "feat.p2.p": "Чёткое сообщение, социальные доказательства, CTA и формы, которые работают. Посетитель становится заявкой, а не статистикой.", "feat.p3.h": "<b>003 /</b> AI-КОНТЕНТ БЕЗ ХАОСА", "feat.p3.p": "Shorts, Reels и реклама с вашим голосом и брендом. Фиксированная дизайн-система; агент сам проверяет свою работу в браузере.", "feat.p4.h": "<b>004 /</b> SEO С ПЕРВОГО ДНЯ", "feat.p4.p": "Метаданные для каждой страницы, sitemap, OpenGraph с автоматической обрезкой изображений, robots.txt. Ничего не прикручивается за неделю до запуска.", "feat.p5.h": "<b>005 /</b> МУЛЬТИЯЗЫЧНОСТЬ В ОДИН КЛИК", "feat.p5.p": "Маршруты, hreflang, sitemap и переключатель языков уже связаны. AI переводит весь сайт по стайл-гайду клиента — не перезаписывая ручные правки.", "feat.p6.h": "<b>006 /</b> ФОРМЫ + АНАЛИТИКА", "feat.p6.p": "Формы с защитой от спама, редиректы, аналитика, view transitions. Проводка, которую каждый проект перенастраивает, уже подключена.", "feat.p7.h": "<b>007 /</b> ПЕРЕДАЧА БЕЗ ЗВОНКОВ", "feat.p7.p": "Клиент перестаёт писать «где моя главная страница». Документировано, структурировано, готово к передаче. Редактор знает, где живёт каждый документ.", "feat.p8.h": "<b>008 /</b> ЧИТАЕМО ДЛЯ АГЕНТОВ", "feat.p8.p": "AGENTS.md, llms.txt и Markdown-двойник для каждой страницы. AI работает внутри зафиксированных решений — а не предлагает новую архитектуру при каждом запуске.", "repo.head": "04 — REPO / СИСТЕМА", "ide.tab.page": "СТРАНИЦА", "ide.tab.brand": "БРЕНД", "ide.center": "ЭТО РЕАЛЬНАЯ СИСТЕМА.", "ide.readme": "<span class=\"h\"># AXIS GROUP — Система</span>\n<span class=\"c\">Единая айдентика, сайт и AI-контент. Решения зафиксированы один раз.</span>\n\n<span class=\"h\">## Принцип</span>\nБренд, сайт и контент как <span class=\"s\">'одна система'</span>,\nа не отдельные файлы. Вы <span class=\"b\">адаптируете и публикуете</span>.\n\n<span class=\"h\">## Включено</span>\n- Tokens: <span class=\"s\">'colors'</span>, <span class=\"s\">'type'</span>, <span class=\"s\">'motion'</span>\n- Компоненты: <span class=\"s\">'hero'</span>, <span class=\"s\">'cta'</span>, <span class=\"s\">'form'</span>\n- SEO: sitemap, OG, <span class=\"s\">'robots.txt'</span>\n- i18n: <span class=\"s\">'LV / RU / EN'</span>, hreflang\n- Для агентов: <span class=\"s\">'AGENTS.md'</span>, <span class=\"s\">'llms.txt'</span>\n\n<span class=\"c\"># бесплатный скетч идеи до проекта</span>", "ide.term": "<span class=\"p\">axis@studio:~$</span> start-project <span class=\"c\"># бесплатный скетч · без подписки</span><br/><span class=\"c\">try: git, ls, tree, cat README.md</span>", "show.head": "05 — РАБОТЫ / ПРИМЕРЫ", "show.h2": "Система, которая уже работает в реальных проектах.", "show.sub": "РЕАЛЬНЫЕ КЛИЕНТЫ · РЕАЛЬНЫЕ СРОКИ · <a href=\"#kontakti\">ОТ СТУДИИ ДО ПРОДАКШЕНА</a>", "cat.1": "НЕДВИЖИМОСТЬ · ЮРМАЛА · 34 АПАРТАМЕНТА", "cat.2": "АГЕНТСТВО НЕДВИЖИМОСТИ · РИГА / ЮРМАЛА", "cat.3": "УПРАВЛЕНИЕ ДОМАМИ · УПРАВЛЯЮЩИЙ, ОДОБРЕННЫЙ EM", "st.slogan": "Новая эра — больше не нужно ждать упрямого дизайнера.", "st.h3": "Работа, которую помнят.", "st.q": "«Мы не продаём стартер. Мы возвращаем дни, которые другие тратят на то, чтобы строить то же самое заново.»", "st.by": "КАРЛИС ПИЛЕНИЕКС · AXIS GROUP", "pr.head": "06 — НАЧНЁМ", "pr.h2": "Одна система.<br/>Бесплатный скетч.<br/>Без подписки.", "pr.trust": "<span class=\"avs\"><span>P</span><span>E</span><span>H</span></span> РЕАЛЬНЫЕ ПРОЕКТЫ · РИГА · ЮРМАЛА", "pr.lbl": "ДО ПРОЕКТА", "pr.big": "БЕСПЛАТНО", "pr.sub": "СКЕТЧ ИДЕИ · РАЗОВЫЙ ПРОЕКТ", "pr.inc1": "<span class=\"n\">01</span> КОНЦЕПТ + НАПРАВЛЕНИЕ ДИЗАЙНА", "pr.inc2": "<span class=\"n\">02</span> ЕДИНАЯ АЙДЕНТИКА ДЛЯ ВСЕХ НОСИТЕЛЕЙ", "pr.inc3": "<span class=\"n\">03</span> САЙТ + SEO + МУЛЬТИЯЗЫЧНОСТЬ", "pr.inc4": "<span class=\"n\">04</span> AI-КОНТЕНТ: SHORTS / REELS / РЕКЛАМА", "pr.inc5": "<span class=\"n\">05</span> ПРЯМАЯ ПОДДЕРЖКА ОТ СОЗДАТЕЛЯ", "pr.tg1": "СТРАНИЦА", "pr.tg2": "БРЕНД", "pr.tg3": "AI", "pr.get1": "НАЧАТЬ", "pr.get2": "ПРОЕКТ", "pr.show": "Показать цены", "pr.srv1": "Сайт", "pr.srv2": "Бренд", "pr.srv3": "AI-контент", "pr.srv4": "Вся система", "pr.from": "от", "pr.note": "Подписка доступна в частном порядке по договорённости — с каждым клиентом мы работаем индивидуально.", "faq.head": "07 — FAQ", "faq.h2": "Вопросы перед стартом.", "faq.q1": "Что такое система AXIS GROUP?", "faq.a1": "Единая айдентика, сайт и AI-контент, построенные на зафиксированных решениях — а не каждый проект с нуля. Вы адаптируете и публикуете, вместо того чтобы заново изобретать архитектуру.", "faq.q2": "Работает ли это с AI-агентами?", "faq.a2": "Да. AGENTS.md, llms.txt и Markdown-двойник для каждой страницы означают, что AI работает внутри зафиксированных решений — а не предлагает новую архитектуру при каждом запуске.", "faq.q3": "Какие языки вы поддерживаете?", "faq.a3": "LV / RU / EN с маршрутами, hreflang, sitemap и переключателем языков. AI переводит весь сайт в один клик по стайл-гайду клиента и не перезаписывает ручные правки.", "faq.q4": "Сколько стоит первый шаг?", "faq.a4": "Первый скетч идеи — бесплатно. После него договариваемся об объёме и цене — разовый проект, без подписки и скрытых платежей.", "faq.q5": "Можно увидеть реальные работы?", "faq.a5": "Да — poruka35.lv, estater.lv и housemanager.lv — живые сайты, построенные на этом подходе. Реальные клиенты с реальными сроками, а не концепты.", "faq.q6": "Что происходит после передачи?", "faq.a6": "Всё документировано и структурировано — клиент знает, где живёт каждый документ, и может редактировать без звонков. Прямая поддержка от создателя, если нужно.", "faq.q7": "Это no-code инструмент?", "faq.a7": "Нет. Это реальная, готовая к продакшену система с настоящим кодом. Вы получаете полный исходник и адаптируете его под свои проекты — а не drag-and-drop редактор.", "faq.q8": "Как начать?", "faq.a8": "Напишите на info@axisgroup.lv или заполните форму ниже. Ответим концептом, а не обещаниями — первый шаг это бесплатный скетч идеи.", "ct.head": "08 — КОНТАКТЫ", "ct.fn": "Карлис Пилениекс", "ct.fcap": "Карлис Пилениекс · AXIS GROUP", "ct.fquote": "Система, а не стартер. Сотни решений, зафиксированных один раз — чтобы вы начинали с работы, а не со строительства.", "ct.avail": "<span class=\"fdot\"></span>Доступен для новых проектов", "ct.loc": "Рига, LV · GMT+2", "ct.h2": "Построим<br/><span class=\"out\">кое-что WOW.</span>", "ct.p": "Расскажите о проекте — ответим концептом, а не обещаниями. Первый шаг — бесплатный скетч идеи.", "ct.lbl1": "ИМЯ / КОМПАНИЯ", "ct.lbl2": "EMAIL", "ct.lbl3": "О ПРОЕКТЕ", "ct.ph1": "Ваше имя", "ct.ph2": "you@company.ru", "ct.ph3": "Что хотите построить?", "ct.send": "ОТПРАВИТЬ ПРОЕКТ →", "ct.alt": "Или звоните / пишите: <a href=\"tel:+37128681173\">+371 28681173</a> · <a href=\"mailto:karlis@axisgroup.lv\">karlis@axisgroup.lv</a> · Рига, Латвия", "ring.1": "AXIS GROUP · СИСТЕМА · AXIS GROUP · СИСТЕМА · AXIS GROUP · СИСТЕМА · ", "ring.2": "БРЕНД · САЙТ · AI-КОНТЕНТ · БРЕНД · САЙТ · AI-КОНТЕНТ · ", "ring.3": "РИГА · LV · EST. 2026 · РИГА · LV · EST. 2026 · ", "ft.brand": "Айдентика, сайт и AI-контент как одна система. Решения приняты один раз.", "ft.res": "РЕСУРСЫ", "ft.faq": "FAQ", "ft.loc": "<a href=\"https://axisgroup.lv\">axisgroup.lv</a> · Рига, Латвия", "ascii.p1": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               ГЛАВНАЯ  ПРОЕКТ  КОНТАКТЫ    │\n│────────────────────────────────────────────────────────────────────│\n│  poruka35.lv · новый проект · 34 апартамента                       │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — ЮРМАЛА, PORUKA 35                                    │  │\n│  │                                                              │  │\n│  │  ЗАГОЛОВОК О ПРОЕКТЕ                                         │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ КНОПКА → ]                                                │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │      ФОТО       │  │      ФОТО       │  │      ФОТО       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   34 АПАРТАМЕНТА       LUMO REZIDENCE       LV / RU / EN           │\n│   ──────────────       ──────────────       ────────────           │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "ascii.p2": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               ОБЪЕКТЫ  О НАС  КОНТАКТЫ     │\n│────────────────────────────────────────────────────────────────────│\n│  estater.lv · агентство недвижимости                               │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — ПРЕМИУМ ОБЪЕКТЫ                                      │  │\n│  │                                                              │  │\n│  │  ЗАГОЛОВОК О ПРОЕКТЕ                                         │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ КНОПКА → ]                                                │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │      ФОТО       │  │      ФОТО       │  │      ФОТО       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   РИГА                 ЮРМАЛА               ПРИГОРОД РИГИ          │\n│   ────                 ──────               ─────────────          │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "ascii.p3": "┌────────────────────────────────────────────────────────────────────┐\n│  ▣ AXIS                               УСЛУГИ  О НАС  КОНТАКТЫ      │\n│────────────────────────────────────────────────────────────────────│\n│  housemanager.lv · управляющий, одобренный EM                      │\n│                                                                    │\n│  ┌──────────────────────────────────────────────────────────────┐  │\n│  │                                                              │  │\n│  │  HERO — УПРАВЛЕНИЕ ДОМАМИ                                    │  │\n│  │                                                              │  │\n│  │  ЗАГОЛОВОК О ПРОЕКТЕ                                         │  │\n│  │  ──────────────────────────                                  │  │\n│  │                                                              │  │\n│  │  [ КНОПКА → ]                                                │  │\n│  │                                                              │  │\n│  └──────────────────────────────────────────────────────────────┘  │\n│                                                                    │\n│                                                                    │\n│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │\n│   │                 │  │                 │  │                 │    │\n│   │      ФОТО       │  │      ФОТО       │  │      ФОТО       │    │\n│   │                 │  │                 │  │                 │    │\n│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │\n│                                                                    │\n│   УПРАВЛЕНИЕ           ОДОБРЕНО EM          ОТЧЁТЫ                 │\n│   ──────────           ───────────          ──────                 │\n│──© AXIS GROUP──────────────────────────────────────────────────────│\n└────────────────────────────────────────────────────────────────────┘", "ba.head": "ДО / ПОСЛЕ — РЕАЛЬНЫЕ УЛУЧШЕНИЯ", "ba.before": "ДО", "ba.after": "ПОСЛЕ · AXIS", "ba.coming": "СКОРО", "ba.hm.nm": "HOUSE MANAGER", "ba.hm.cat": "УПРАВЛЕНИЕ НЕДВИЖИМОСТЬЮ · НОВЫЙ САЙТ СКОРО", "ba.rn.nm": "RIETUMU NAFTA", "ba.rn.cat": "ТОРГОВЛЯ ТОПЛИВОМ · КУЛДИГА", "mk.head": "СРАВНЕНИЕ С ЛАТВИЙСКИМ РЫНКОМ", "mk.h2": "Прозрачные цены. Никаких сюрпризов.", "mk.sub": "Типичные цены в Латвии (без НДС) — чтобы вы видели, где находится AXIS. Наши цены согласовываются индивидуально.", "mk.c1": "УСЛУГА", "mk.c2": "AXIS", "mk.c3": "РЫНОК (LV)", "mk.c4": "СРОК", "mk.r1": "Сайт / лендинг", "mk.r2": "Сайт компании", "mk.r3": "Бренд / логотип", "mk.r4": "AI-контент", "mk.r5": "Поддержка", "mk.t1": "1–2 нед", "mk.t2": "2–4 нед", "mk.t3": "5–7 дн", "mk.t4": "1–5 раб. дн", "mk.t5": "ежемесячно", "mk.src": "Источник: публичные прайсы латвийских агентств (AVENTOR, ~150 прайсов, 2026). Цены без НДС 21%.", "ft.legal": "SIA VERTA Studio · Рег. № 40203794473 · Рига, Латвия"}};
+const PHRASES={"lv":["SHIPPED NOT PROTOTYPED","REĀLI KLIENTI REĀLI TERMIŅI","SEŠI GADI PRODUKCIJAS LAPU","ATMAKSĀJĀS PIRMAJĀ BŪVĒ","BŪVĒTS UZ ŠĪS ARHITEKTŪRAS","NODOŠANA KLIENTIEM BEZ ZVANA","IZLASI TAD IZLEM","DARBS KO ATCERAS","VIENA IDENTITĀTE VISUR","NO STUDIJA LĪDZ PRODUKCIJAI","AMATS KO VAR KOPĒT","KATRA SADAĻA NOPELNĪJUSI VIETU","DIENAS ATPAKAĻ UZ KATRA PROJEKTA","AĢENTI ŠEIT BŪVĒ IEKŠĀ"],"en":["SHIPPED NOT PROTOTYPED","REAL CLIENTS REAL DEADLINES","SIX YEARS OF PRODUCTION SITES","PAYS OFF ON THE FIRST BUILD","BUILT ON THIS ARCHITECTURE","CLIENT HANDOVER WITHOUT A CALL","READ THEN DECIDE","WORK PEOPLE REMEMBER","ONE IDENTITY EVERYWHERE","FROM STUDIO TO PRODUCTION","CRAFT YOU CAN COPY","EVERY SECTION EARNS ITS PLACE","DAYS BACK ON EVERY PROJECT","AGENTS BUILD INSIDE HERE"],"ru":["SHIPPED NOT PROTOTYPED","РЕАЛЬНЫЕ КЛИЕНТЫ РЕАЛЬНЫЕ СРОКИ","ШЕСТЬ ЛЕТ ПРОДАКШЕН-САЙТОВ","ОКУПАЕТСЯ НА ПЕРВОЙ СБОРКЕ","ПОСТРОЕНО НА ЭТОЙ АРХИТЕКТУРЕ","ПЕРЕДАЧА КЛИЕНТАМ БЕЗ ЗВОНКА","СНАЧАЛА ПРОЧТИ ПОТОМ РЕШИ","РАБОТА КОТОРУЮ ПОМНЯТ","ЕДИНАЯ АЙДЕНТИКА ВЕЗДЕ","ОТ СТУДИИ ДО ПРОДАКШЕНА","РЕМЕСЛО КОТОРОЕ МОЖНО КОПИРОВАТЬ","КАЖДЫЙ РАЗДЕЛ ЗАСЛУЖИЛ МЕСТО","ДНИ НАЗАД НА КАЖДОМ ПРОЕКТЕ","АГЕНТЫ СТРОЯТ ВНУТРИ"]};
+let LANG='lv';
+function fillWall(el,n,bold){const arr=PHRASES[LANG]||PHRASES.lv;let h='';for(let i=0;i<n;i++){const p=arr[i%arr.length];h+=(bold&&i%7===0?'<b>'+p+'</b>':p)+' · ';}el.innerHTML=h;}
+function refillWalls(){fillWall(document.getElementById('scwall'),200,false);fillWall(document.getElementById('stwall'),240,true);fillWall(document.getElementById('faqwall'),200,false);}
+function setLang(lang,persist){
+  if(!I18N[lang])lang='en';
+  LANG=lang;
+  const d=I18N[lang];
+  document.documentElement.lang=lang;
+  document.title=d['meta.title'];
+  const md=document.querySelector('meta[name="description"]');
+  if(md)md.setAttribute('content',d['meta.desc']);
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.getAttribute('data-i18n')];if(v!=null)el.textContent=v;});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{const v=d[el.getAttribute('data-i18n-html')];if(v!=null)el.innerHTML=v;});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{const v=d[el.getAttribute('data-i18n-placeholder')];if(v!=null)el.setAttribute('placeholder',v);});
+  document.querySelectorAll('.langsw button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  refillWalls();
+  if(persist){try{localStorage.setItem('axis_lang',lang);}catch(e){}}
+}
+document.querySelectorAll('.langsw button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+// price reveal (collapsed by default, keyboard-accessible native button)
+const prbtn=document.getElementById('prbtn'),prpanel=document.getElementById('prpanel');
+if(prbtn&&prpanel){prbtn.addEventListener('click',()=>{const open=prpanel.classList.toggle('open');prbtn.setAttribute('aria-expanded',open?'true':'false');const tg=prbtn.querySelector('.prtg');if(tg)tg.textContent=open?'\u2212':'+';});}
+// initial language: stored manual choice > geo default (LV->lv, else en) > navigator.language fallback
+(function(){
+  let stored=null;try{stored=localStorage.getItem('axis_lang');}catch(e){}
+  if(stored&&I18N[stored]){setLang(stored,false);return;}
+  setLang('lv',false); // render immediately; geo never blocks rendering
+  const nl=(navigator.language||'en').toLowerCase();
+  const fb=nl.indexOf('lv')===0?'lv':nl.indexOf('ru')===0?'ru':'en';
+  let done=false;
+  const finish=l=>{if(done)return;done=true;setLang(l,false);};
+  const timer=setTimeout(()=>finish(fb),2500);
+  try{
+    fetch('https://ipwho.is/',{cache:'no-store'}).then(r=>r.json()).then(j=>{clearTimeout(timer);finish(j&&j.country_code==='LV'?'lv':'en');}).catch(()=>{clearTimeout(timer);finish(fb);});
+  }catch(e){clearTimeout(timer);finish(fb);}
+})();
+// ===== dissolve tokens (language-independent tech terms) =====
 const toks=["NEXT 16.X","ASTRO 7.X","TS: STRICT","LLMS.TXT","AGENTS.MD","SANITY V7","DRIFT: 0","SCHEMA","TYPEGEN","HEADLESS","SEO","I18N","REVALIDATE","GROQ","PAGE BUILDER","PORTABLE TEXT","DRAFT","PUBLISHED"];
 const dz=document.getElementById('dissolve');let dh='';
 for(let i=0;i<70;i++){const t=toks[i%toks.length];const top=Math.random()*100;const left=Math.random()*92;const inv=Math.random()<0.18;const op=(0.15+top/100*0.7).toFixed(2);const col=top<50?'#161616':'#e9e5dc';dh+=`<span class="tok${inv?' inv':''}" style="top:${top}%;left:${left}%;opacity:${op};${inv?'':'color:'+col}">${t}</span>`;}
@@ -707,7 +858,7 @@ const im=document.getElementById('idemini');let mh='';for(let i=0;i<40;i++){mh+=
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // faq accordion
-document.querySelectorAll('.qa .q').forEach(q=>q.addEventListener('click',()=>{const qa=q.parentElement;const open=qa.classList.contains('open');document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('.tg').textContent='+';});if(!open){qa.classList.add('open');q.querySelector('.tg').textContent='−';}}));
+document.querySelectorAll('.qa .q').forEach(q=>q.addEventListener('click',()=>{const qa=q.parentElement;const open=qa.classList.contains('open');document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('.tg').textContent='+';});if(!open){qa.classList.add('open');q.querySelector('.tg').textContent='\u2212';}}));
 // progress + nav active + minimap + orb
 const prog=document.getElementById('prog');
 const secs=['top','izmaksas','sistema','repo','darbi','cenas','faq','kontakti'];
