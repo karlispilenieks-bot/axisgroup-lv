@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AXIS GROUP — Sistēma, ko nevajag būvēt no nulles</title>
+<meta name="description" content="AXIS GROUP: zīmols, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz — tu pielāgo un publicē."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --paper:#f2efe9; --paper2:#e9e5dc; --ink:#161616; --ink2:#1c1c1c; --ink3:#101010;
+  --tx-dark:#1e1e1e; --tx-mut:#8a857a; --tx-light:#c9c9c9; --tx-lmut:#8a8f96;
+  --acc:#f5a623; --acc-soft:rgba(245,166,35,.14);
+  --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Geist',system-ui,sans-serif; --body:'Geist',system-ui,sans-serif;
+  --halftone:radial-gradient(rgba(0,0,0,.5) .6px, transparent .7px);
+  --halftone-l:radial-gradient(rgba(255,255,255,.5) .6px, transparent .7px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--tx-dark);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--acc);color:#161616}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
+  display:flex;align-items:center;gap:20px;padding:10px 18px;border-radius:12px;
+  background:var(--ink2);border:1px solid rgba(255,255,255,.09);box-shadow:0 12px 44px rgba(0,0,0,.4)}
+.nav::before{content:"";position:absolute;inset:-4px;border-radius:15px;z-index:-1;
+  background-image:var(--halftone-l);background-size:4px 4px;opacity:.18}
+.nav .logo{width:24px;height:24px;flex:0 0 auto}
+.nav .word{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.22em;color:#fff;white-space:nowrap}
+.nav .links{display:flex;gap:6px}
+.nav .links a{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:var(--tx-light);position:relative;padding:4px 8px;border-radius:6px;transition:.2s}
+.nav .links a:hover{color:#fff}
+.nav .links a.active{color:#161616;background:#e9e5dc}
+.nav .links a.dot::after{content:"";position:absolute;top:1px;right:1px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+@media(max-width:900px){.nav .links{display:none}.nav{gap:12px}}
+
+/* ---------- fixed corner UI ---------- */
+.minimap{position:fixed;right:24px;top:80px;z-index:90;width:56px;padding:8px;background:var(--ink2);border:1px solid rgba(255,255,255,.12);border-radius:6px;display:flex;flex-direction:column;gap:5px}
+.minimap i{display:block;height:4px;background:rgba(255,255,255,.2);border-radius:1px;transition:.3s}
+.minimap i.on{background:var(--acc)}
+.minimap i:nth-child(1){width:100%}.minimap i:nth-child(2){width:68%}.minimap i:nth-child(3){width:86%}.minimap i:nth-child(4){width:54%}.minimap i:nth-child(5){width:76%}.minimap i:nth-child(6){width:60%}
+.scrollcue{position:fixed;left:26px;bottom:24px;z-index:80;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--tx-mut);mix-blend-mode:difference}
+.scrollcue .tgt{width:16px;height:16px;border:1px solid currentColor;border-radius:50%;position:relative}
+.scrollcue .tgt::after{content:"";position:absolute;inset:4px;border:1px solid currentColor;border-radius:50%}
+.cornercta{position:fixed;right:26px;bottom:24px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.cornercta .tab{font-family:var(--mono);font-size:10px;letter-spacing:.16em;background:var(--paper);color:var(--ink);padding:7px 12px;border:1px solid rgba(0,0,0,.18)}
+.cornercta .plus{width:38px;height:38px;background:var(--paper);border:1px solid rgba(0,0,0,.18);display:grid;place-items:center;font-size:20px;color:var(--ink);cursor:pointer;transition:.2s}
+.cornercta .plus:hover{background:var(--acc);color:#161616;border-color:var(--acc)}
+@media(max-width:900px){.minimap,.scrollcue{display:none}}
+
+/* newsletter popup */
+.nlpop{position:fixed;left:24px;bottom:64px;z-index:95;width:300px;background:var(--ink2);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;color:var(--tx-light);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.nlpop h4{font-family:var(--sans);font-weight:700;font-size:16px;color:#fff;margin-bottom:8px}
+.nlpop p{font-size:12px;line-height:1.55;color:var(--tx-lmut);margin-bottom:12px}
+.nlpop .x{position:absolute;top:12px;right:12px;width:22px;height:22px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:none;color:#fff;font-size:12px;cursor:pointer;border-radius:4px}
+.nlpop .row{display:flex;gap:8px}
+.nlpop input{flex:1;font-family:var(--mono);font-size:11px;padding:9px 10px;background:var(--ink3);border:1px solid rgba(255,255,255,.14);border-radius:6px;color:#fff;outline:none}
+.nlpop input::placeholder{color:#6b7078}
+.nlpop button.sub{font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:9px 12px;background:#e9e5dc;color:#161616;border:none;border-radius:6px;cursor:pointer}
+.nlpop.hide{display:none}
+@media(max-width:900px){.nlpop{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero .half{position:relative;padding:120px 48px 90px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.hero .left{background:var(--paper)}
+.hero .right{background:var(--ink);color:var(--tx-light)}
+.hero .right::before{content:"";position:absolute;inset:0;background-image:var(--halftone-l);background-size:5px 5px;opacity:.05}
+.hero .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--tx-mut);margin-bottom:28px}
+.hero .right .eyebrow{color:var(--acc)}
+.hero h1{font-family:var(--sans);font-weight:700;font-size:clamp(38px,5.4vw,76px);line-height:.98;letter-spacing:-.025em}
+.hero .left h1{color:var(--ink)}
+.hero .right h1{color:#fff}
+.hero h1 .out{color:transparent;-webkit-text-stroke:1.6px var(--acc)}
+.hero .lede{font-size:16px;line-height:1.65;max-width:42ch;margin-top:30px;color:var(--tx-mut)}
+.hero .right .lede{color:var(--tx-lmut)}
+.hero .meta{position:absolute;left:48px;bottom:40px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--tx-mut)}
+.hero .right .meta{color:var(--tx-lmut)}
+.hero .bignum{position:absolute;right:40px;top:120px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--tx-lmut);writing-mode:vertical-rl}
+.hero .orb{position:absolute;left:50%;top:82%;width:64px;height:64px;border-radius:50%;background:var(--paper);transform:translate(-50%,-50%);z-index:3;box-shadow:0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
+.hero .line{opacity:0;transform:translateY(20px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .line:nth-child(2){animation-delay:.1s}.hero .line:nth-child(3){animation-delay:.2s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .half{padding:110px 26px 70px}.hero .bignum,.hero .orb{display:none}}
+
+/* ---------- section base ---------- */
+section{position:relative}
+.sec-head{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--tx-mut);margin-bottom:22px}
+.dark .sec-head{color:var(--acc)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- COST ---------- */
+.cost{background:var(--paper);padding:120px 0;border-top:1px solid rgba(0,0,0,.08)}
+.cost .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.cost h2{font-family:var(--sans);font-weight:700;font-size:clamp(30px,3.6vw,50px);line-height:1.04;letter-spacing:-.025em;color:var(--ink)}
+.cost .stat{margin-top:40px}
+.cost .stat .n{font-family:var(--sans);font-weight:700;font-size:clamp(80px,12vw,160px);color:var(--ink);line-height:.85;letter-spacing:-.04em}
+.cost .stat .l{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--tx-mut);margin-top:14px;display:flex;align-items:center;gap:12px}
+.cost .stat .chip{background:var(--ink);color:var(--paper);padding:4px 9px;border-radius:4px}
+.cost .note{font-family:var(--mono);font-size:11px;color:var(--tx-mut);margin-top:26px;letter-spacing:.04em;line-height:1.7}
+/* receipt ledger */
+.ledger{position:relative;font-family:var(--mono);border-left:1px dashed rgba(0,0,0,.3);border-right:1px dashed rgba(0,0,0,.3);padding:22px 26px}
+.ledger::before,.ledger::after{content:"+";position:absolute;font-size:14px;color:rgba(0,0,0,.4)}
+.ledger::before{top:-8px;left:-5px}.ledger::after{top:-8px;right:-5px}
+.ledger .lh{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;color:var(--ink);border-bottom:1px dashed rgba(0,0,0,.3);padding-bottom:12px;margin-bottom:14px}
+.ledger .day{margin-bottom:14px}
+.ledger .day .d{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:var(--ink);margin-bottom:6px}
+.ledger .row{display:flex;align-items:baseline;font-size:11.5px;color:var(--tx-dark);padding:2px 0}
+.ledger .row .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:74%}
+.ledger .row .lead{flex:1;border-bottom:1px dotted rgba(0,0,0,.3);margin:0 8px;transform:translateY(-3px)}
+.ledger .row .val{color:var(--tx-mut);white-space:nowrap}
+.ledger .row.inv{background:var(--ink);color:var(--paper);padding:4px 8px;margin:2px -8px;border-radius:3px}
+.ledger .row.inv .val{color:var(--acc)}
+.ledger .row.inv .lead{border-color:rgba(255,255,255,.3)}
+.ledger .measure{margin-top:16px;border-top:1px solid rgba(0,0,0,.25);position:relative;height:14px}
+.ledger .measure::after{content:"";position:absolute;left:8%;top:-4px;width:26px;height:8px;background:var(--ink);border-radius:2px}
+@media(max-width:900px){.cost .grid{grid-template-columns:1fr;gap:44px}}
+
+/* ---------- DISSOLVE ---------- */
+.dissolve{position:relative;height:340px;overflow:hidden;background:linear-gradient(180deg,var(--paper) 0%,var(--ink3) 100%)}
+.dissolve .tok{position:absolute;font-family:var(--mono);font-size:12px;letter-spacing:.08em;white-space:nowrap;user-select:none}
+.dissolve .tok.inv{background:#fff;color:#161616;padding:1px 6px;border-radius:3px}
+
+/* ---------- FEATURES ---------- */
+.features{background:var(--ink3);color:var(--tx-light);padding:120px 0;position:relative;overflow:hidden}
+.features::before{content:"";position:absolute;inset:0;background-image:var(--halftone-l);background-size:6px 6px;opacity:.04}
+.features .intro{max-width:640px;margin-bottom:80px;position:relative}
+.features h2{font-family:var(--sans);font-weight:700;font-size:clamp(30px,3.8vw,52px);line-height:1.05;color:#fff;letter-spacing:-.025em}
+.features .intro p{color:var(--tx-lmut);margin-top:22px;line-height:1.7;font-size:15.5px}
+.plist{display:flex;flex-direction:column;gap:64px;position:relative}
+.pitem{max-width:360px}
+.pitem:nth-child(2){margin-left:14%}.pitem:nth-child(3){margin-left:28%}.pitem:nth-child(4){margin-left:42%}
+.pitem:nth-child(5){margin-left:28%}.pitem:nth-child(6){margin-left:14%}.pitem:nth-child(7){margin-left:0}.pitem:nth-child(8){margin-left:14%}
+.pitem .ph{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:#fff;margin-bottom:14px}
+.pitem .ph b{color:var(--acc);font-weight:500}
+.pitem p{color:var(--tx-lmut);line-height:1.7;font-size:14.5px}
+@media(max-width:900px){.pitem{margin-left:0!important;max-width:100%}}
+
+/* ---------- IDE / REPO ---------- */
+.repo{background:var(--ink3);padding:40px 0 120px}
+.ide{max-width:1100px;margin:0 auto;border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;background:#0d0d0d;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.ide .bar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#161616;border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:11px}
+.ide .bar .tabs{display:flex;gap:6px}
+.ide .bar .tab{padding:4px 12px;border-radius:6px;color:var(--tx-lmut);letter-spacing:.1em}
+.ide .bar .tab.on{background:#2a2a2a;color:#fff}
+.ide .bar .center{flex:1;text-align:center;color:var(--tx-lmut);letter-spacing:.16em}
+.ide .bar .keys{display:flex;gap:6px}
+.ide .bar .key{padding:3px 8px;border:1px solid rgba(255,255,255,.14);border-radius:5px;color:var(--tx-lmut)}
+.ide .body{display:grid;grid-template-columns:230px 1fr;min-height:440px}
+.ide .tree{border-right:1px solid rgba(255,255,255,.07);padding:14px 10px;font-family:var(--mono);font-size:11px;color:var(--tx-lmut);overflow:auto}
+.ide .tree .t{padding:2px 6px;letter-spacing:.06em;white-space:nowrap}
+.ide .tree .t.dir{color:#c9c9c9}
+.ide .tree .t.ind{padding-left:20px}.ide .tree .t.ind2{padding-left:34px}
+.ide .tree .t .ic{color:var(--acc);margin-right:6px}
+.ide .editor{position:relative;padding:16px 0;font-family:var(--mono);font-size:12px;line-height:1.7;overflow:auto}
+.ide .editor .etab{padding:0 18px 12px;color:#c9c9c9;letter-spacing:.08em;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:12px}
+.ide .code{display:flex;padding:0 18px}
+.ide .code .ln{color:#4a4a4a;text-align:right;padding-right:16px;user-select:none;white-space:pre}
+.ide .code .src{white-space:pre;color:#c9c9c9}
+.ide .code .src .h{color:#6cb6ff}.ide .code .src .s{color:var(--acc)}.ide .code .src .c{color:#6b7078}.ide .code .src .b{color:#fff;font-weight:600}
+.ide .minimap2{position:absolute;right:8px;top:50px;width:46px;opacity:.5;display:flex;flex-direction:column;gap:2px}
+.ide .minimap2 i{height:2px;background:rgba(255,255,255,.25);border-radius:1px}
+.ide .term{border-top:1px solid rgba(255,255,255,.08);padding:12px 18px;font-family:var(--mono);font-size:11.5px;color:var(--tx-lmut)}
+.ide .term .p{color:var(--acc)}
+@media(max-width:900px){.ide .body{grid-template-columns:1fr}.ide .tree{display:none}.ide .bar .center,.ide .bar .keys{display:none}}
+
+/* ---------- SHOWCASE (ASCII) ---------- */
+.showcase{background:var(--ink3);color:var(--tx-light);padding:120px 0;position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.06)}
+.showcase .wallbg{position:absolute;inset:0;font-family:var(--mono);font-size:12px;line-height:2.2;letter-spacing:.06em;color:#232323;text-align:justify;user-select:none;overflow:hidden;padding:20px}
+.showcase .inner{position:relative;z-index:2}
+.showcase h2{font-family:var(--sans);font-weight:700;font-size:clamp(28px,3.6vw,48px);color:#fff;letter-spacing:-.025em;line-height:1.05;max-width:22ch}
+.showcase .sub{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--tx-lmut);margin-top:18px}
+.showcase .sub a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:64px}
+.acard{display:block}
+.acard pre{font-family:var(--mono);font-size:12px;line-height:1.0;color:#d8d8d8;background:#0a0a0a;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:16px;overflow:hidden;white-space:pre;text-align:center;transition:.3s;letter-spacing:0}
+.acard:hover pre{border-color:var(--acc);color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.acard .cap{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-family:var(--mono)}
+.acard .cap .nm{font-size:13px;letter-spacing:.14em;color:#fff}
+.acard .cap .lk{font-size:11px;color:var(--acc)}
+.acard .cat{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--tx-lmut);margin-top:5px}
+.acard.wide{grid-column:1/-1}
+.acard.wide pre{font-size:12px}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}.acard pre{font-size:6px}}
+
+/* ---------- STATEMENT / WALL ---------- */
+.statement{background:var(--ink3);padding:130px 0;position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.06)}
+.statement .wallbg{position:absolute;inset:0;font-family:var(--mono);font-size:13px;line-height:2.1;letter-spacing:.07em;color:#262626;text-align:justify;user-select:none;overflow:hidden;padding:24px}
+.statement .wallbg b{color:#333;font-weight:500}
+.statement .ov{position:relative;z-index:2;text-align:center;background:radial-gradient(ellipse at center,transparent 20%,var(--ink3) 75%);padding:40px 24px}
+.statement h3{font-family:var(--sans);font-weight:700;font-size:clamp(30px,4.4vw,60px);color:#fff;letter-spacing:-.025em;line-height:1.05}
+.statement .q{font-family:var(--sans);font-size:clamp(18px,2.2vw,26px);color:var(--tx-light);max-width:24ch;margin:26px auto 0;line-height:1.4}
+.statement .by{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--acc);margin-top:22px}
+
+/* ---------- PRICING TICKET ---------- */
+.pricing{background:var(--paper);padding:120px 0;border-top:1px solid rgba(0,0,0,.08)}
+.pricing .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+.pricing h2{font-family:var(--sans);font-weight:700;font-size:clamp(30px,3.8vw,52px);line-height:1.04;color:var(--ink);letter-spacing:-.025em}
+.pricing .trust{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--tx-mut);display:flex;align-items:center;gap:12px}
+.pricing .trust .avs{display:flex}
+.pricing .trust .avs span{width:30px;height:30px;border-radius:50%;background:var(--ink2);border:2px solid var(--paper);margin-left:-8px;display:grid;place-items:center;font-family:var(--mono);font-size:9px;color:var(--acc)}
+.ticket{position:relative;display:grid;grid-template-columns:1fr 1.2fr;background:var(--ink);border-radius:16px;color:var(--tx-light);overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;left:calc(45.45% - 11px);width:22px;height:22px;border-radius:50%;background:var(--paper);z-index:3}
+.ticket::before{top:-11px}.ticket::after{bottom:-11px}
+.ticket .perf{position:absolute;left:45.45%;top:0;bottom:0;border-left:2px dashed rgba(255,255,255,.25);z-index:2}
+.ticket .left{padding:44px 40px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.ticket .left .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--tx-lmut)}
+.ticket .left .big{font-family:var(--sans);font-weight:700;font-size:clamp(40px,5vw,68px);color:#fff;line-height:.95;margin-top:18px;letter-spacing:-.03em}
+.ticket .left .sub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--acc);margin-top:14px}
+.ticket .right{padding:44px 40px;border-left:2px dashed rgba(255,255,255,.0)}
+.ticket .inc{list-style:none;font-family:var(--mono)}
+.ticket .inc li{display:flex;gap:14px;font-size:12px;letter-spacing:.06em;color:#e9e5dc;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.ticket .inc li .n{color:var(--tx-lmut)}
+.ticket .ctrl{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:26px;flex-wrap:wrap}
+.ticket .toggle{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:8px;overflow:hidden;font-family:var(--mono);font-size:10px;letter-spacing:.1em}
+.ticket .toggle span{padding:8px 12px;color:var(--tx-lmut);cursor:pointer}
+.ticket .toggle span.on{background:#e9e5dc;color:#161616}
+.ticket .get{display:flex;font-family:var(--mono);font-size:12px;letter-spacing:.12em;border-radius:8px;position:relative}
+.ticket .get span{padding:12px 18px;background:#e9e5dc;color:#161616}.ticket .get span:first-child{border-radius:8px 0 0 8px}.ticket .get span:nth-child(2){border-radius:0 8px 8px 0;border-left:1px solid rgba(0,0,0,.2)}
+.ticket .get span:last-child{background:#fff}
+.ticket .get .bdg{position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+@media(max-width:900px){.ticket{grid-template-columns:1fr}.ticket::before,.ticket::after,.ticket .perf{display:none}.ticket .right{border-top:2px dashed rgba(255,255,255,.25)}}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--ink3);color:var(--tx-light);padding:120px 0;position:relative;overflow:hidden}
+.faq .wallbg{position:absolute;inset:0;font-family:var(--mono);font-size:12px;line-height:2.2;letter-spacing:.06em;color:#202020;text-align:justify;user-select:none;overflow:hidden;padding:20px}
+.faq .inner{position:relative;z-index:2;max-width:860px}
+.faq h2{font-family:var(--sans);font-weight:700;font-size:clamp(28px,3.6vw,48px);color:#fff;letter-spacing:-.025em;margin-bottom:48px}
+.qa{border-top:1px solid rgba(255,255,255,.12)}
+.qa .q{display:flex;align-items:center;gap:16px;padding:22px 0;cursor:pointer}
+.qa .q .idx{font-family:var(--mono);font-size:12px;color:var(--tx-lmut);letter-spacing:.08em;white-space:nowrap}
+.qa .q .qt{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:#fff;flex:1;text-transform:uppercase}
+.qa .q .tg{width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center;background:rgba(255,255,255,.08);border-radius:5px;color:#fff;font-size:15px;transition:.2s}
+.qa.open .q .tg{background:var(--acc);color:#161616}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.qa .a p{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--tx-light);padding:0 0 26px 0;max-width:64ch}
+.qa.open .a{max-height:400px}
+
+/* ---------- CONTACT ---------- */
+.contact{background:var(--paper);padding:120px 0;border-top:1px solid rgba(0,0,0,.08)}
+.contact .grid{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:stretch}
+.founder{background:var(--ink);border-radius:14px;padding:26px;color:var(--tx-light);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.founder::before{content:"";position:absolute;inset:0;background-image:var(--halftone-l);background-size:5px 5px;opacity:.05}
+.founder .fn{font-family:var(--sans);font-weight:700;font-size:24px;color:#fff;position:relative}
+.founder .fr{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--acc);margin-top:6px;position:relative}
+.founder .fquote{font-family:var(--body);font-size:14px;line-height:1.65;color:rgba(255,255,255,.82);position:relative}
+.founder .fmeta{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#9aa0a6;display:flex;flex-direction:column;gap:9px;position:relative}
+.founder .fmeta .fdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;box-shadow:0 0 8px var(--acc);vertical-align:middle}
+.founder .fmeta .floc{color:#7f8388}
+.founder .fm{font-family:var(--mono);font-size:12.5px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:7px;position:relative}
+.founder .fm a{color:var(--tx-light);transition:.2s}.founder .fm a:hover{color:var(--acc)}
+.founder .fm a:first-child{color:var(--acc);font-weight:600;font-size:14px}
+.founder .fm .fco{font-size:10.5px;letter-spacing:.14em;color:#7f8388;text-transform:uppercase;margin-top:4px}
+.contact .right h2{font-family:var(--sans);font-weight:700;font-size:clamp(30px,3.6vw,50px);line-height:1.04;color:var(--ink);letter-spacing:-.025em}
+.contact .right h2 .out{color:transparent;-webkit-text-stroke:1.6px var(--acc)}
+.contact .right>p{color:var(--tx-mut);line-height:1.7;margin-top:22px;max-width:46ch;font-size:15.5px}
+.cform{margin-top:34px;display:flex;flex-direction:column;gap:14px;max-width:460px}
+.cform .field{display:flex;flex-direction:column;gap:6px}
+.cform label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--tx-mut)}
+.cform input,.cform textarea{font-family:var(--mono);font-size:13px;padding:12px 14px;background:var(--paper2);border:1px solid rgba(0,0,0,.16);border-radius:7px;color:var(--ink);outline:none;transition:.2s}
+.cform input:focus,.cform textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.cform textarea{resize:vertical;min-height:96px}
+.cform input::placeholder,.cform textarea::placeholder{color:#a49c8c}
+.cform button{font-family:var(--mono);font-size:12px;letter-spacing:.16em;background:var(--ink);color:#fff;border:none;padding:14px;border-radius:7px;cursor:pointer;transition:.2s}
+.cform button:hover{background:var(--acc);color:#161616}
+.contact .alt{font-family:var(--mono);font-size:12px;color:var(--tx-mut);margin-top:24px;letter-spacing:.04em}
+.contact .alt a{color:var(--ink);border-bottom:1px solid var(--acc)}
+@media(max-width:900px){.contact .grid{grid-template-columns:1fr;gap:44px}.founder{max-width:280px}}
+
+/* ---------- FOOTER + RING ---------- */
+.ringzone{background:var(--ink3);padding:80px 0 0;display:grid;place-items:center;overflow:hidden}
+.ring{width:340px;height:340px;position:relative}
+.ring svg{width:100%;height:100%;animation:spin 40s linear infinite}
+.ring text{font-family:var(--mono);font-size:11px;letter-spacing:.3em;fill:#3a3a3a}
+.ring .core{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--acc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{background:var(--paper);color:var(--tx-dark);padding:56px 0 40px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(0,0,0,.12)}
+footer .brand .bw{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:.18em;color:var(--ink);line-height:1.5}
+footer .brand p{font-size:13px;color:var(--tx-mut);margin-top:14px;max-width:34ch;line-height:1.6}
+footer .col h5{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--tx-mut);margin-bottom:16px}
+footer .col a{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink);padding:5px 0}
+footer .col a:hover{color:var(--acc)}
+footer .bot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:24px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--tx-mut)}
+footer .bot a{color:var(--ink)}
+@media(max-width:900px){footer .cols{grid-template-columns:1fr 1fr}.ring{width:260px;height:260px}}
+
+.prog{position:fixed;top:0;left:0;height:2px;background:var(--acc);z-index:120;width:0}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero .line{opacity:1;transform:none;animation:none}.ring svg{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<nav class="nav">
+  <svg class="logo" viewBox="0 0 24 24" fill="none"><rect x="1" y="1" width="22" height="22" rx="3" stroke="#f5a623" stroke-width="1.1"/><path d="M4 17 L17 4 M7 20 L20 7 M3 12 L12 3 M12 21 L21 12" stroke="#f5a623" stroke-width="1" opacity=".85"/></svg>
+  <span class="word">AXIS GROUP</span>
+  <div class="links">
+    <a href="#sistema" data-sec="sistema">SISTĒMA</a>
+    <a href="#repo" data-sec="repo">REPO</a>
+    <a href="#darbi" data-sec="darbi">DARBI</a>
+    <a href="#cenas" data-sec="cenas" class="dot">CENAS</a>
+    <a href="#faq" data-sec="faq">FAQ</a>
+    <a href="#kontakti" data-sec="kontakti">KONTAKTI</a>
+  </div>
+</nav>
+
+<div class="minimap" id="minimap"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="scrollcue"><span class="tgt"></span> RITINI, LAI IEDZIĻINĀTOS</div>
+<div class="cornercta"><span class="tab">UZZINĀT VAIRĀK</span><div class="plus" onclick="document.getElementById('kontakti').scrollIntoView()">+</div></div>
+
+<div class="nlpop" id="nlpop">
+  <button class="x" onclick="this.parentElement.classList.add('hide')">✕</button>
+  <h4>Šodien nepērc? Paliec tuvu.</h4>
+  <p>Viens īss epasts, kad sistēma mainās vai atveras jauna vieta. Nekā cita.</p>
+  <div class="row"><input placeholder="tavs@epasts.lv"/><button class="sub">PIETEIKTIES</button></div>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="half left">
+    <div class="eyebrow">AXIS GROUP · RĪGA · EST. 2026</div>
+    <h1><span class="line">Sistēma, ko</span><br/><span class="line">nevajag būvēt</span><br/><span class="line out">no nulles.</span></h1>
+    <p class="lede">Identitāte, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz — tu tikai pielāgo un publicē.</p>
+    <div class="meta">© AXIS GROUP — SISTĒMA, NEVIS STARTERIS</div>
+  </div>
+  <div class="half right">
+    <div class="eyebrow">01 — KĀPĒC TAS STRĀDĀ</div>
+    <h1><span class="line">Aģenti šeit</span><br/><span class="line">būvē iekšā,</span><br/><span class="line out">nevis pārbūvē.</span></h1>
+    <p class="lede">Kad konvencijas ir fiksētas, AI strādā tavā sistēmā — neizgudro jaunu arhitektūru katrā reizē. Tas pats princips zīmolam, lapai un saturam.</p>
+    <div class="bignum">SIMTIEM LĒMUMU · FIKSĒTI VIENREIZ</div>
+    <div class="meta">DOKUMENTĒTS · LASĀMS AĢENTIEM · GATAVS PRODUKCIJAI</div>
+  </div>
+  <div class="orb" id="orb"></div>
+</header>
+
+<!-- COST -->
+<section class="cost" id="izmaksas">
+  <div class="wrap">
+    <div class="sec-head reveal">02 — IMPROVIZĀCIJAS CENA</div>
+    <div class="grid">
+      <div class="reveal">
+        <h2>Katrs projekts no nulles maksā dienas. Katru reizi.</h2>
+        <div class="stat"><div class="n">~40h</div><div class="l">STUNDAS ZAUDĒTAS <span class="chip">5 PILNAS DIENAS</span></div></div>
+        <p class="note">Tā ir daļa, ko neviens neiekļauj tāmetē un visi būvē no jauna. Dienas pazūd, pirms sākas īstais darbs.</p>
+      </div>
+      <div class="ledger reveal">
+        <div class="lh"><span>TĀME</span><span>NEKAD NETĀMĒTS</span></div>
+        <div class="day"><div class="d"><span>DIENA 01</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl">Logo + krāsu + tipogrāfijas sistēma</span><span class="lead"></span><span class="val">~5</span></div>
+          <div class="row"><span class="lbl">Novecojis saturs pēc publicēšanas</span><span class="lead"></span><span class="val">~3</span></div></div>
+        <div class="day"><div class="d"><span>DIENA 02</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl">Mājaslapas skelets + preview</span><span class="lead"></span><span class="val">~4</span></div>
+          <div class="row"><span class="lbl">Kontaktforma + spam aizsardzība</span><span class="lead"></span><span class="val">~2</span></div>
+          <div class="row"><span class="lbl">SEO, OG attēli, sitemap</span><span class="lead"></span><span class="val">~2</span></div></div>
+        <div class="day"><div class="d"><span>DIENA 03</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl">Tie paši 12 komponenti, atkal</span><span class="lead"></span><span class="val">~3</span></div>
+          <div class="row"><span class="lbl">Redirecti, analītika, video</span><span class="lead"></span><span class="val">~3</span></div>
+          <div class="row"><span class="lbl">Lint, formatējums, git hooks</span><span class="lead"></span><span class="val">~2</span></div></div>
+        <div class="day"><div class="d"><span>DIENA 04</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl">Valodu maršruti + hreflang</span><span class="lead"></span><span class="val">~4</span></div>
+          <div class="row"><span class="lbl">Tulkojumi + valodu slēdzis</span><span class="lead"></span><span class="val">~4</span></div></div>
+        <div class="day"><div class="d"><span>DIENA 05</span><span>~8 H</span></div>
+          <div class="row"><span class="lbl">Katras lapas tulkošana manuāli</span><span class="lead"></span><span class="val">~5</span></div>
+          <div class="row inv"><span class="lbl">Per-valodas SEO + sitemap</span><span class="lead"></span><span class="val">~3</span></div></div>
+        <div class="measure"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISSOLVE -->
+<div class="dissolve" id="dissolve"></div>
+
+<!-- FEATURES -->
+<section class="features dark" id="sistema">
+  <div class="wrap">
+    <div class="intro reveal">
+      <div class="sec-head">03 — SISTĒMA</div>
+      <h2>Katrs lēmums jau pieņemts. Tāpēc vari izlaist ceļu līdz darbam.</h2>
+      <p>Produkcijas pamats zem mūsu klientu darbiem: simtiem lēmumu par zīmolu, lapu, saturu, SEO un izvietošanu — pieņemti vienreiz un fiksēti. Kopē, pārsauc, publicē.</p>
+    </div>
+    <div class="plist">
+      <div class="pitem reveal"><div class="ph"><b>001 /</b> VIENA IDENTITĀTE</div><p>Logo, krāsas, tipogrāfija un balss kā sistēma, nevis fails. Katrs nesējs — lapa, video, dokuments — izskatās pēc viena zīmola.</p></div>
+      <div class="pitem reveal"><div class="ph"><b>002 /</b> LAPA, KAS KONVERTĒ</div><p>Skaidrs vēstījums, sociālais pierādījums, CTA un formas, kas strādā. Apmeklētājs kļūst par pieteikumu, nevis par statistiku.</p></div>
+      <div class="pitem reveal"><div class="ph"><b>003 /</b> AI SATURS BEZ HAOSA</div><p>Shorts, Reels un reklāmas ar tavu balsi un zīmolu. Fiksēta dizaina sistēma, aģents pārbauda pats savu darbu pārlūkā.</p></div>
+      <div class="pitem reveal"><div class="ph"><b>004 /</b> SEO NO PIRMĀS DIENAS</div><p>Per-lapas metadati, sitemap, OpenGraph ar automātisku attēlu apgriešanu, robots.txt. Nekas netiek pieskrūvēts nedēļu pirms palaišanas.</p></div>
+      <div class="pitem reveal"><div class="ph"><b>005 /</b> DAUDZVALODU VIENĀ KLIKŠĶĪ</div><p>Maršruti, hreflang, sitemap un valodu slēdzis jau savienoti. AI tulko visu lapu pēc klienta stila ceļveža — nepārraksta manuālus labojumus.</p></div>
+      <div class="pitem reveal"><div class="ph"><b>006 /</b> FORMAS + ANALĪTIKA</div><p>Spam aizsargātas formas, redirecti, analītika, skata pārejas. Vads, ko pārkonfigurē katrā projektā, jau ir savienots.</p></div>
+      <div class="pitem reveal"><div class="ph"><b>007 /</b> NODOŠANA BEZ ZVANIEM</div><p>Klients beidz rakstīt "kur ir mana sākumlapa". Dokumentēts, strukturēts, nododams. Rediģētājs zina, kur katrs dokuments dzīvo.</p></div>
+      <div class="pitem reveal"><div class="ph"><b>008 /</b> AĢENTIEM LASĀMS</div><p>AGENTS.md, llms.txt un Markdown dvīnis katrai lapai. AI strādā iekšā fiksētajos lēmumos — nevis piedāvā jaunu arhitektūru katrā palaidienā.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPO / IDE -->
+<section class="repo dark" id="repo">
+  <div class="wrap">
+    <div class="sec-head reveal" style="color:var(--acc)">04 — REPO / SISTĒMA</div>
+    <div class="ide reveal">
+      <div class="bar">
+        <div class="tabs"><span class="tab on">LAPA</span><span class="tab">ZĪMOLS</span></div>
+        <div class="center">ŠĪ IR REĀLĀ SISTĒMA.</div>
+        <div class="keys"><span class="key">⌘ J</span><span class="key">⌘ K</span></div>
+      </div>
+      <div class="body">
+        <div class="tree">
+          <div class="t dir"><span class="ic">▸</span>.AGENTS</div>
+          <div class="t dir"><span class="ic">▾</span>APP</div>
+          <div class="t ind">(WEB)</div>
+          <div class="t ind">DESIGN-SYSTEM</div>
+          <div class="t ind">LLMS.TXT</div>
+          <div class="t ind">SITEMAP.TS</div>
+          <div class="t dir"><span class="ic">▾</span>TOKENS</div>
+          <div class="t ind">COLORS.TS</div>
+          <div class="t ind">TYPE.TS</div>
+          <div class="t ind">MOTION.TS</div>
+          <div class="t dir"><span class="ic">▾</span>COMPONENTS</div>
+          <div class="t ind">HERO.TSX</div>
+          <div class="t ind">CTA.TSX</div>
+          <div class="t ind">FORM.TSX</div>
+          <div class="t dir"><span class="ic">▸</span>FEATURES</div>
+          <div class="t dir"><span class="ic">▸</span>I18N</div>
+          <div class="t dir"><span class="ic">▸</span>DOCS</div>
+        </div>
+        <div class="editor">
+          <div class="etab">README.MD</div>
+          <div class="code"><div class="ln"> 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14</div><div class="src"><span class="h"># AXIS GROUP — Sistēma</span>
+<span class="c">Viena identitāte, lapa un AI saturs. Lēmumi fiksēti vienreiz.</span>
+
+<span class="h">## Princips</span>
+Zīmols, mājaslapa un saturs kā <span class="s">'viena sistēma'</span>,
+nevis atsevišķi faili. Tu <span class="b">pielāgo un publicē</span>.
+
+<span class="h">## Iekļauts</span>
+- Tokens: <span class="s">'colors'</span>, <span class="s">'type'</span>, <span class="s">'motion'</span>
+- Komponenti: <span class="s">'hero'</span>, <span class="s">'cta'</span>, <span class="s">'form'</span>
+- SEO: sitemap, OG, <span class="s">'robots.txt'</span>
+- i18n: <span class="s">'LV / RU / EN'</span>, hreflang
+- Aģentiem: <span class="s">'AGENTS.md'</span>, <span class="s">'llms.txt'</span>
+
+<span class="c"># bezmaksas ideju skice pirms projekta</span></div></div>
+          <div class="minimap2" id="idemini"></div>
+        </div>
+      </div>
+      <div class="term"><span class="p">axis@studio:~$</span> sākt-projektu <span class="c"># bezmaksas skice · bez abonementa</span><br/><span class="c">try: git, ls, tree, cat README.md</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE (ASCII) -->
+<section class="showcase dark" id="darbi">
+  <div class="wallbg" id="scwall"></div>
+  <div class="wrap inner">
+    <div class="sec-head reveal" style="color:var(--acc)">05 — DARBI / PARAUGI</div>
+    <h2 class="reveal">Sistēma, kas jau strādā reālos projektos.</h2>
+    <div class="sub reveal">REĀLI KLIENTI · REĀLI TERMIŅI · <a href="#kontakti">NO STUDIJA LĪDZ PRODUKCIJAI</a></div>
+    <div class="agrid">
+      <a class="acard reveal" href="https://poruka35.lv/" target="_blank" rel="noopener">
+        <pre>┌────────────────────────────────────────────────────────────────────┐
+│  ▣ AXIS                               SĀKUMS  PROJEKTS  KONTAKTI   │
+│────────────────────────────────────────────────────────────────────│
+│  poruka35.lv · jauns projekts · 34 apartamenti                     │
+│                                                                    │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                                                              │  │
+│  │  HERO — JŪRMALA, PORUKA 35                                   │  │
+│  │                                                              │  │
+│  │  VIRSRAKSTS PAR PROJEKTU                                     │  │
+│  │  ──────────────────────────                                  │  │
+│  │                                                              │  │
+│  │  [ POGA → ]                                                  │  │
+│  │                                                              │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                    │
+│                                                                    │
+│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │
+│   │                 │  │                 │  │                 │    │
+│   │       ATT       │  │       ATT       │  │       ATT       │    │
+│   │                 │  │                 │  │                 │    │
+│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │
+│                                                                    │
+│   34 APARTAMENTI       LUMO REZIDENCE       LV / RU / EN           │
+│   ──────────────       ──────────────       ────────────           │
+│──© AXIS GROUP──────────────────────────────────────────────────────│
+└────────────────────────────────────────────────────────────────────┘</pre>
+        <div class="cap"><span class="nm">PORUKA 35</span><span class="lk">poruka35.lv ↗</span></div>
+        <div class="cat">NEKUSTAMAIS ĪPAŠUMS · JŪRMALA · 34 APARTAMENTI</div>
+      </a>
+      <a class="acard reveal" href="https://estater.lv/" target="_blank" rel="noopener">
+        <pre>┌────────────────────────────────────────────────────────────────────┐
+│  ▣ AXIS                               ĪPAŠUMI  PAR MUMS  KONTAKTI  │
+│────────────────────────────────────────────────────────────────────│
+│  estater.lv · nekustamo īpašumu aģentūra                           │
+│                                                                    │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                                                              │  │
+│  │  HERO — PREMIUM ĪPAŠUMI                                      │  │
+│  │                                                              │  │
+│  │  VIRSRAKSTS PAR PROJEKTU                                     │  │
+│  │  ──────────────────────────                                  │  │
+│  │                                                              │  │
+│  │  [ POGA → ]                                                  │  │
+│  │                                                              │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                    │
+│                                                                    │
+│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │
+│   │                 │  │                 │  │                 │    │
+│   │       ATT       │  │       ATT       │  │       ATT       │    │
+│   │                 │  │                 │  │                 │    │
+│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │
+│                                                                    │
+│   RĪGA                 JŪRMALA              PIERĪGA                │
+│   ────                 ───────              ───────                │
+│──© AXIS GROUP──────────────────────────────────────────────────────│
+└────────────────────────────────────────────────────────────────────┘</pre>
+        <div class="cap"><span class="nm">ESTATER</span><span class="lk">estater.lv ↗</span></div>
+        <div class="cat">NEKUSTAMO ĪPAŠUMU AĢENTŪRA · RĪGA / JŪRMALA</div>
+      </a>
+      <a class="acard wide reveal" href="https://housemanager.lv/" target="_blank" rel="noopener">
+        <pre>┌────────────────────────────────────────────────────────────────────┐
+│  ▣ AXIS                               PAKALP.  PAR MUMS  KONTAKTI  │
+│────────────────────────────────────────────────────────────────────│
+│  housemanager.lv · EM apstiprināts pārvaldītājs                    │
+│                                                                    │
+│  ┌──────────────────────────────────────────────────────────────┐  │
+│  │                                                              │  │
+│  │  HERO — NAMU APSAIMNIEKOŠANA                                 │  │
+│  │                                                              │  │
+│  │  VIRSRAKSTS PAR PROJEKTU                                     │  │
+│  │  ──────────────────────────                                  │  │
+│  │                                                              │  │
+│  │  [ POGA → ]                                                  │  │
+│  │                                                              │  │
+│  └──────────────────────────────────────────────────────────────┘  │
+│                                                                    │
+│                                                                    │
+│   ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐    │
+│   │                 │  │                 │  │                 │    │
+│   │       ATT       │  │       ATT       │  │       ATT       │    │
+│   │                 │  │                 │  │                 │    │
+│   └─────────────────┘  └─────────────────┘  └─────────────────┘    │
+│                                                                    │
+│   PĀRVALDĪBA           EM APSTIPRINĀTS      ATSKAITES              │
+│   ──────────           ───────────────      ─────────              │
+│──© AXIS GROUP──────────────────────────────────────────────────────│
+└────────────────────────────────────────────────────────────────────┘</pre>
+        <div class="cap"><span class="nm">HOUSE MANAGER</span><span class="lk">housemanager.lv ↗</span></div>
+        <div class="cat">NAMU APSAIMNIEKOŠANA · EM APSTIPRINĀTS PĀRVALDĪTĀJS</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement dark" id="pieeja">
+  <div class="wallbg" id="stwall"></div>
+  <div class="ov">
+    <h3 class="reveal">Darbs, ko atceras.</h3>
+    <p class="q reveal">"Mēs nepārdodam starteri. Mēs atdodam dienas, kuras citi pavada būvējot to pašu no jauna."</p>
+    <div class="by reveal">KĀRLIS PILENIEKS · AXIS GROUP</div>
+  </div>
+</section>
+
+<!-- PRICING TICKET -->
+<section class="pricing" id="cenas">
+  <div class="wrap">
+    <div class="sec-head reveal">06 — SĀKSIM</div>
+    <div class="top">
+      <h2 class="reveal">Viena sistēma.<br/>Bezmaksas skice.<br/>Bez abonementa.</h2>
+      <div class="trust reveal"><span class="avs"><span>P</span><span>E</span><span>H</span></span> REĀLI PROJEKTI · RĪGA · JŪRMALA</div>
+    </div>
+    <div class="ticket reveal">
+      <div class="perf"></div>
+      <div class="left">
+        <div class="lbl">PIRMS PROJEKTA</div>
+        <div class="big">BEZMAKSAS</div>
+        <div class="sub">IDEJU SKICE · VIENREIZĒJS PROJEKTS</div>
+      </div>
+      <div class="right">
+        <ul class="inc">
+          <li><span class="n">01</span> KONCEPTS + DIZAINA VIRZIENS</li>
+          <li><span class="n">02</span> VIENA IDENTITĀTE VISIEM NESĒJIEM</li>
+          <li><span class="n">03</span> LAPA + SEO + DAUDZVALODU</li>
+          <li><span class="n">04</span> AI SATURS: SHORTS / REELS / REKLĀMAS</li>
+          <li><span class="n">05</span> TIEŠS ATBALSTS NO VEIDOTĀJA</li>
+        </ul>
+        <div class="ctrl">
+          <div class="toggle"><span class="on">LAPA</span><span>ZĪMOLS</span><span>AI</span></div>
+          <a class="get" href="#kontakti"><span>SĀKT</span><span>PROJEKTU</span><i class="bdg"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq dark" id="faq">
+  <div class="wallbg" id="faqwall"></div>
+  <div class="wrap inner">
+    <div class="sec-head reveal" style="color:var(--acc)">07 — BUJ</div>
+    <h2 class="reveal">Jautājumi, pirms sākam.</h2>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.001 /</span><span class="qt">Kas ir AXIS GROUP sistēma?</span><span class="tg">+</span></div><div class="a"><p>Viena identitāte, mājaslapa un AI saturs, būvēti uz fiksētiem lēmumiem — nevis katru projektu no nulles. Tu pielāgo un publicē, nevis izgudro arhitektūru no jauna.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.002 /</span><span class="qt">Vai tas strādā ar AI aģentiem?</span><span class="tg">+</span></div><div class="a"><p>Jā. AGENTS.md, llms.txt un Markdown dvīnis katrai lapai nozīmē, ka AI strādā iekšā fiksētajos lēmumos — nevis piedāvā jaunu arhitektūru katrā palaidienā.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.003 /</span><span class="qt">Kādas valodas atbalstāt?</span><span class="tg">+</span></div><div class="a"><p>LV / RU / EN ar maršrutiem, hreflang, sitemap un valodu slēdzi. AI tulko visu lapu vienā klikšķī pēc klienta stila ceļveža un nepārraksta manuālus labojumus.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.004 /</span><span class="qt">Cik maksā pirmais solis?</span><span class="tg">+</span></div><div class="a"><p>Pirmā ideju skice ir bezmaksas. Pēc tās vienojamies par apjomu un cenu — vienreizējs projekts, bez abonementa un bez slēptām maksām.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.005 /</span><span class="qt">Vai varu redzēt reālus darbus?</span><span class="tg">+</span></div><div class="a"><p>Jā — poruka35.lv, estater.lv un housemanager.lv ir dzīvas lapas, būvētas uz šīs pieejas. Tie ir reāli klienti ar reāliem termiņiem, nevis koncepti.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.006 /</span><span class="qt">Kas notiek pēc nodošanas?</span><span class="tg">+</span></div><div class="a"><p>Viss ir dokumentēts un strukturēts — klients zina, kur katrs dokuments dzīvo, un var rediģēt bez zvaniem. Tiešs atbalsts no veidotāja, ja vajag.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.007 /</span><span class="qt">Vai tas ir no-code rīks?</span><span class="tg">+</span></div><div class="a"><p>Nē. Tā ir reāla, produkcijas gatava sistēma ar reālu kodu. Tu iegūsti pilnu avotu un pielāgo to saviem projektiem — nevis drag-and-drop redaktoru.</p></div></div>
+    <div class="qa reveal"><div class="q"><span class="idx">Q.008 /</span><span class="qt">Kā sākt?</span><span class="tg">+</span></div><div class="a"><p>Raksti uz info@axisgroup.lv vai aizpildi formu zemāk. Atbildēsim ar konceptu, nevis solījumiem — pirmais solis ir bezmaksas ideju skice.</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakti">
+  <div class="wrap">
+    <div class="sec-head reveal">08 — KONTAKTI</div>
+    <div class="grid">
+      <div class="founder reveal">
+        <div class="fhead"><div class="fn">Kārlis Pilenieks</div>
+        <div class="fr">AXIS GROUP</div></div>
+        <p class="fquote">Sistēma, nevis starteris. Simtiem lēmumu, fiksēti vienreiz — lai tu vari sākt ar darbu, nevis ar būvēšanu.</p>
+        <div class="fmeta">
+          <span><span class="fdot"></span>Pieejams jauniem projektiem</span>
+          <span class="floc">Rīga, LV · GMT+2</span>
+        </div>
+        <div class="fm">
+          <a href="tel:+37128681173">+371 28681173</a>
+          <a href="mailto:karlis@axisgroup.lv">karlis@axisgroup.lv</a>
+          <span class="fco">SIA Verta Studio</span>
+        </div>
+      </div>
+      <div class="right reveal">
+        <h2>Uzbūvēsim<br/><span class="out">kaut ko WOW.</span></h2>
+        <p>Pastāsti par projektu — atbildēsim ar konceptu, nevis solījumiem. Pirmais solis ir bezmaksas ideju skice.</p>
+        <form class="cform" onsubmit="event.preventDefault();window.location.href='mailto:info@axisgroup.lv?subject=Projekts%20—%20'+encodeURIComponent(this.n.value||'AXIS')+'&body='+encodeURIComponent(this.m.value);">
+          <div class="field"><label>VĀRDS / UZŅĒMUMS</label><input name="n" placeholder="Tavs vārds" required/></div>
+          <div class="field"><label>EPASTS</label><input name="e" type="email" placeholder="tu@uznemums.lv" required/></div>
+          <div class="field"><label>PAR PROJEKTU</label><textarea name="m" placeholder="Ko gribi uzbūvēt?" required></textarea></div>
+          <button type="submit">SŪTĪT PROJEKTU →</button>
+        </form>
+        <div class="alt">Vai zvani / raksti: <a href="tel:+37128681173">+371 28681173</a> · <a href="mailto:karlis@axisgroup.lv">karlis@axisgroup.lv</a> · Rīga, Latvija</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER + RING -->
+<div class="ringzone">
+  <div class="ring">
+    <svg viewBox="0 0 340 340">
+      <defs><path id="c1" d="M170,170 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/><path id="c2" d="M170,170 m-115,0 a115,115 0 1,1 230,0 a115,115 0 1,1 -230,0"/><path id="c3" d="M170,170 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+      <text><textPath href="#c1">AXIS GROUP · SISTĒMA · AXIS GROUP · SISTĒMA · AXIS GROUP · SISTĒMA · </textPath></text>
+      <text><textPath href="#c2">ZĪMOLS · LAPA · AI SATURS · ZĪMOLS · LAPA · AI SATURS · </textPath></text>
+      <text><textPath href="#c3">RĪGA · LV · EST. 2026 · RĪGA · LV · EST. 2026 · </textPath></text>
+    </svg>
+    <div class="core">AXIS</div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="brand"><div class="bw">AXIS<br/>GROUP</div><p>Identitāte, mājaslapa un AI saturs kā viena sistēma. Lēmumi pieņemti vienreiz.</p></div>
+      <div class="col"><h5>RESURSI</h5><a href="#sistema">SISTĒMA</a><a href="#darbi">DARBI</a><a href="#repo">REPO</a></div>
+      <div class="col"><h5>KONTAKTI</h5><a href="tel:+37128681173">+371 28681173</a><a href="mailto:karlis@axisgroup.lv">KARLIS@AXISGROUP.LV</a><a href="mailto:info@axisgroup.lv">INFO@AXISGROUP.LV</a><a href="#faq">BUJ</a></div>
+    </div>
+    <div class="bot"><span>© 2026 SIA Verta Studio · AXIS GROUP</span><span><a href="https://axisgroup.lv">axisgroup.lv</a> · Rīga, Latvija</span></div>
+  </div>
+</footer>
+
+<script>
+// phrase wall
+const phrases=["SHIPPED NOT PROTOTYPED","REĀLI KLIENTI REĀLI TERMIŅI","SEŠI GADI PRODUKCIJAS LAPU","ATMAKSĀJĀS PIRMAJĀ BŪVĒ","BŪVĒTS UZ ŠĪS ARHITEKTŪRAS","NODOŠANA KLIENTIEM BEZ ZVANA","IZLASI TAD IZLEM","DARBS KO ATCERAS","VIENA IDENTITĀTE VISUR","NO STUDIJA LĪDZ PRODUKCIJAI","AMATS KO VAR KOPĒT","KATRA SADAĻA NOPELNĪJUSI VIETU","DIENAS ATPAKAĻ UZ KATRA PROJEKTA","AĢENTI ŠEIT BŪVĒ IEKŠĀ"];
+function fillWall(el,n,bold){let h='';for(let i=0;i<n;i++){const p=phrases[i%phrases.length];h+=(bold&&i%7===0?'<b>'+p+'</b>':p)+' · ';}el.innerHTML=h;}
+fillWall(document.getElementById('scwall'),200,false);
+fillWall(document.getElementById('stwall'),240,true);
+fillWall(document.getElementById('faqwall'),200,false);
+// dissolve tokens
+const toks=["NEXT 16.X","ASTRO 7.X","TS: STRICT","LLMS.TXT","AGENTS.MD","SANITY V7","DRIFT: 0","SCHEMA","TYPEGEN","HEADLESS","SEO","I18N","REVALIDATE","GROQ","PAGE BUILDER","PORTABLE TEXT","DRAFT","PUBLISHED"];
+const dz=document.getElementById('dissolve');let dh='';
+for(let i=0;i<70;i++){const t=toks[i%toks.length];const top=Math.random()*100;const left=Math.random()*92;const inv=Math.random()<0.18;const op=(0.15+top/100*0.7).toFixed(2);const col=top<50?'#161616':'#e9e5dc';dh+=`<span class="tok${inv?' inv':''}" style="top:${top}%;left:${left}%;opacity:${op};${inv?'':'color:'+col}">${t}</span>`;}
+dz.innerHTML=dh;
+// ide minimap
+const im=document.getElementById('idemini');let mh='';for(let i=0;i<40;i++){mh+=`<i style="width:${30+Math.random()*70}%"></i>`;}im.innerHTML=mh;
+// reveals
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// faq accordion
+document.querySelectorAll('.qa .q').forEach(q=>q.addEventListener('click',()=>{const qa=q.parentElement;const open=qa.classList.contains('open');document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('.tg').textContent='+';});if(!open){qa.classList.add('open');q.querySelector('.tg').textContent='−';}}));
+// progress + nav active + minimap + orb
+const prog=document.getElementById('prog');
+const secs=['top','izmaksas','sistema','repo','darbi','cenas','faq','kontakti'];
+const navlinks=[...document.querySelectorAll('.nav .links a')];
+const mm=[...document.querySelectorAll('#minimap i')];
+const orb=document.getElementById('orb');
+const nlpop=document.getElementById('nlpop');const cue=document.querySelector('.scrollcue');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const past=h.scrollTop>window.innerHeight*0.7;
+  if(nlpop&&!nlpop.classList.contains('hide'))nlpop.style.display=past?'none':'';
+  if(cue)cue.style.opacity=past?'0':'';
+  prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  if(orb){const s=Math.min(1,h.scrollTop/600);orb.style.transform=`translate(-50%,-50%) scale(${1+s*10})`;orb.style.opacity=String(1-s);}
+  let cur=0;const mid=h.scrollTop+window.innerHeight*0.4;
+  secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.offsetTop<=mid)cur=i;});
+  navlinks.forEach(a=>a.classList.toggle('active',a.dataset.sec===secs[cur]));
+  mm.forEach((b,i)=>b.classList.toggle('on',i===(cur%mm.length)));
+},{passive:true});
+</script>
+</body>
+</html>
