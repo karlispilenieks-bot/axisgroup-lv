@@ -132,7 +132,7 @@ footer a{color:inherit;text-underline-offset:.2em}
       <div class="sline" data-demo hidden><span data-i="method">Veids</span><b id="sum_method">Apple Pay</b></div>
       <div class="stotal"><span data-i="total">Kopā</span><span id="sum_price">€149</span></div>
       <div class="vatnote" data-i="vat">Cenas bez PVN. PVN pievieno, ja piemērojams. Atcel jebkurā laikā.</div>
-      <button class="cta" id="paybtn" type="button" data-demo hidden><span data-i="pay">Maksāt</span> <span id="btn_price">€149</span> →</button>
+      <button class="cta" id="paybtn" type="button"><span data-i="pay">Maksāt</span> <span id="btn_price">€149</span> →</button>
       <a class="cta" id="enquire" href="mailto:info@axisgroup.lv" data-i="ask">Pieteikties e-pastā</a>
       <div class="err" id="err" role="status"></div>
       <div class="secure" data-i="secure" data-demo hidden>Simulācija neizsauc Stripe vai Paysera.</div>
@@ -169,6 +169,11 @@ const TIERS={
  pro:{price:149,lv:{n:'Pro',d:'Saturs + video',f:['Viss no Starter','4 AI video (Shorts/Reels)','12 ieraksti + LV/EN/RU','Zīmola vizuāļi + konkurenti','Lapas uzturēšana + analītika']},en:{n:'Pro',d:'Content + video',f:['Everything in Starter','4 AI videos (Shorts/Reels)','12 posts + LV/EN/RU','Brand visuals + competitors','Site maintenance + analytics']},ru:{n:'Pro',d:'Контент + видео',f:['Всё из Starter','4 AI-видео (Shorts/Reels)','12 постов + LV/EN/RU','Визуалы бренда + конкуренты','Поддержка сайта + аналитика']}},
  bizness:{price:349,lv:{n:'Bizness',d:'Pilna izaugsme',f:['Viss no Pro','8 AI video + 20 ieraksti','Email newsletter + kalendārs','Pilna SEO · daudzvalodu','Prioritāte + individuāli','Detalizēta analītika']},en:{n:'Business',d:'Full growth',f:['Everything in Pro','8 AI videos + 20 posts','Email newsletter + calendar','Full SEO · multilingual','Priority + custom','Detailed analytics']},ru:{n:'Бизнес',d:'Полный рост',f:['Всё из Pro','8 AI-видео + 20 постов','Email-рассылка + календарь','Полное SEO · мультиязык','Приоритет + индивидуально','Детальная аналитика']}}
 };
+const PAYMENT_LINKS={
+ starter:'https://buy.stripe.com/6oU14m9ml0EQ3LR2ut9MY00',
+ pro:'https://buy.stripe.com/28EbJ0eGFcny6Y35GF9MY01',
+ bizness:'https://buy.stripe.com/14A7sKfKJdrCgyDedb9MY02'
+};
 const I={
  lv:{title:'Noformē abonementu',sub:"Izvēlies plānu un uzraksti mums. Par apmaksu vienosimies e-pastā.",s1:'01 — Līmenis',s2:'02 — Tavi dati',s3:'03 — Maksājuma veids',fname:'Vārds / uzņēmums *',femail:'E-pasts *',freg:"Uzņēmuma reģ. nr. (testa)",fvat:'PVN nr. (ja ir)',faddr:'Adrese',fcons:"Testēt fiziskas personas scenāriju",card:'Karte',bank:'Banka',sum:'Kopsavilkums',plan:'Līmenis',period:'Periods',monthly:'ik mēnesi',method:'Veids',total:'Kopā',vat:'Cenas bez PVN. PVN pievieno, ja piemērojams. Atcel jebkurā laikā.',pay:"Simulēt",secure:"Simulācija neizsauc Stripe vai Paysera.",okt:"Testa plūsma pabeigta.",okd:"Nauda netika iekasēta. Abonements nav aktivizēts un rēķins nav nosūtīts.",back:'← Uz sākumlapu',demo:"Tikai lokāls tests. Izmanto izdomātu vārdu un @example.test e-pastu.",errname:"Ievadi testa vārdu un @example.test e-pastu.",mo:'/mēn',trust:'Kāpēc AXIS',t1:'✓ AI-autonoma piegāde — saturs top katru mēnesi',t2:'✓ Atcel jebkurā laikā, bez soda',t3:"✓ Atteikuma noteikumus nosūtām pirms pasūtījuma",t4:'✓ Rēķins ar SIA VERTA Studio rekvizītiem',unavailable:"Tiešsaistes maksājumi vēl nav pieejami.",ask:"Pieteikties e-pastā",errservice:"Drošais testa režīms nav pieejams. Nekas netika iekasēts.",localmethods:"03 — Simulējams maksājuma veids",walletnote:"Stripe plūsmas simulācija",testdata:"02 — Testa dati",subject:"Interese par AXIS abonementu",lnk_terms:'Lietošanas noteikumi',lnk_privacy:'Privātuma politika',lnk_cookies:'Sīkdatnes',lnk_withdrawal:'Atteikuma tiesības'},
  en:{title:'Subscribe',sub:"Choose a plan and get in touch. We’ll arrange payment by email.",s1:'01 — Tier',s2:'02 — Your details',s3:'03 — Payment method',fname:'Name / company *',femail:'Email *',freg:"Company reg. no. (test)",fvat:'VAT no. (if any)',faddr:'Address',fcons:"Test the consumer scenario",card:'Card',bank:'Bank',sum:'Summary',plan:'Tier',period:'Period',monthly:'monthly',method:'Method',total:'Total',vat:'Prices excl. VAT. VAT added if applicable. Cancel anytime.',pay:"Simulate",secure:"This simulation does not call Stripe or Paysera.",okt:"Test flow complete.",okd:"Nothing was charged. No subscription was activated and no invoice was sent.",back:'← Back to home',demo:"Local test only. Use a made-up name and an @example.test email.",errname:"Enter a test name and an @example.test email address.",mo:'/mo',trust:'Why AXIS',t1:'✓ AI-autonomous delivery — content every month',t2:'✓ Cancel anytime, no penalty',t3:"✓ Withdrawal terms supplied before ordering",t4:'✓ Invoice with SIA VERTA Studio details',unavailable:"Online payments are not available yet.",ask:"Enquire by email",errservice:"Safe test mode is unavailable. Nothing was charged.",localmethods:"03 — Simulated payment method",walletnote:"Stripe flow simulation",testdata:"02 — Test data",subject:"AXIS subscription enquiry",lnk_terms:'Terms of Service',lnk_privacy:'Privacy Policy',lnk_cookies:'Cookies',lnk_withdrawal:'Withdrawal'},
@@ -189,7 +194,12 @@ function update(){
 }
 function applyLang(){
  document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;if(I[lang][k])el.textContent=I[lang][k]});
- $('#demo').textContent=I[lang][demoMode?'demo':'unavailable']; $('#err').textContent='';document.documentElement.lang=lang;renderTiers();update();
+ $('#err').textContent='';document.documentElement.lang=lang;renderTiers();update();
+ if(demoMode){$('#demo').hidden=false;$('#demo').textContent=I[lang].demo;}
+ else{$('#demo').hidden=true;$('#paybtn').hidden=false;
+  $('.sub').textContent={lv:'Izvēlies plānu un maksā droši — Apple Pay vai karte caur Stripe.',en:'Choose a plan and pay securely — Apple Pay or card via Stripe.',ru:'Выберите план и оплатите безопасно — Apple Pay или карта через Stripe.'}[lang];
+  $('#paybtn [data-i="pay"]').textContent={lv:'Maksāt',en:'Pay',ru:'Оплатить'}[lang];
+  $('#enquire').textContent={lv:'Vai raksti mums',en:'Or email us',ru:'Или напишите нам'}[lang];}
 }
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;document.querySelectorAll('.langs button').forEach(x=>x.classList.toggle('on',x===b));applyLang()});
 document.querySelectorAll('.pay').forEach(p=>p.onclick=()=>{method=p.dataset.p;document.querySelectorAll('.pay').forEach(x=>x.classList.toggle('sel',x===p));update()});
@@ -205,7 +215,7 @@ async function requestJSON(url,options={}){
  return res.json();
 }
 $('#paybtn').onclick=async()=>{
- if(!demoMode)return;
+ if(!demoMode){location.href=PAYMENT_LINKS[tier];return;}
  const name=$('#f_name').value.trim(),email=$('#f_email').value.trim();
  if(!name||!$('#f_email').validity.valid||!email.toLowerCase().endsWith('@example.test')){$('#err').textContent=I[lang].errname;return;}
  const btn=$('#paybtn');btn.disabled=true;$('#err').textContent='';
